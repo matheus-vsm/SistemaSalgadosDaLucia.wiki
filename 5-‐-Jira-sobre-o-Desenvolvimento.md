@@ -1,1 +1,0 @@
-Link do Jira sobre o Desenvolvimento

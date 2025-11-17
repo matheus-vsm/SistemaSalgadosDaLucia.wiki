@@ -1,0 +1,1 @@
+Entendimento do Problema

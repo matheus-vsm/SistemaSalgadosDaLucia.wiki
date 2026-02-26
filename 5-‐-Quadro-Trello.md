@@ -1,1 +1,0 @@
-Link do [Trello](https://trello.com/b/BCl9xlNI/trello-kanban-salgados-da-l%C3%BAcia) sobre o Desenvolvimento

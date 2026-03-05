@@ -13,7 +13,7 @@
 - RF012 - Relatórios (produto mais vendido, CMV e faturamento)
 - RF013 - Exportação de relatórios (Excel e PDF)
 - RF014 - Controle de pedidos (status pendente)
-- RF015 - Registro de formas de pagamento do pedido
+- RF015 - Registro de formas de pagamento do pedido (débito, crédito, pix, transferência bancária e dinheiro)
 
 # 1.2 Requisitos Não Funcionais
 - RNF001 - Segurança - Usuários terão suas senhas armazenadas com criptografia (ex: BCrypt)

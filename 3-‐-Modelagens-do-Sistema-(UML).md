@@ -1,6 +1,6 @@
 # Diagrama de Casos de Uso
 
-# Especificação dos Casos de Uso
+## Especificação dos Casos de Uso
 
 # Diagrama de Classes
 

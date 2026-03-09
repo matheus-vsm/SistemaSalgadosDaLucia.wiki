@@ -17,6 +17,7 @@
 - RF013 - Exportação de relatórios (Excel e PDF)
 - RF014 - Controle de pedidos (status pendente)
 - RF015 - Registro de formas de pagamento do pedido (débito, crédito, pix, transferência bancária e dinheiro)
+- RF016 - Controle de perfis de acesso (admin e usuário, com permissões diferenciadas)
 
 # 1.2 Requisitos Não Funcionais
 

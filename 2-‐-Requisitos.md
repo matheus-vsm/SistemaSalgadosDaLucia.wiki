@@ -1,4 +1,7 @@
 # 1.1 Requisitos Funcionais
+
+## Definem as funcionalidades do sistema — especificam o que o sistema deve fazer.
+
 - RF001 - Cadastro de clientes
 - RF002 - Cadastro de produtos
 - RF003 - Registro de compras
@@ -16,6 +19,9 @@
 - RF015 - Registro de formas de pagamento do pedido (débito, crédito, pix, transferência bancária e dinheiro)
 
 # 1.2 Requisitos Não Funcionais
+
+## Indicam características de qualidade que o sistema deve possuir e que estão relacionadas às funcionalidades previstas.
+
 - RNF001 - Segurança - Usuários terão suas senhas armazenadas com criptografia (ex: BCrypt)
 - RNF002 - Autenticação - Apenas usuários autenticados podem acessar o sistema
 - RNF003 - Portabilidade - Sistema deve funcionar corretamente nos navegadores Chrome e Edge

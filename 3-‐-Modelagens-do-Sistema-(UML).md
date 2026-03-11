@@ -4,6 +4,20 @@
 
 ## Especificação dos Casos de Uso
 
+| Identificação | CSU001 -  |
+|-------------|-------------|
+| Função: | |
+| Atores: | |
+| Prioridade:| |
+| Pré-Condição: | |
+| Pós-Condição: | |
+
+#### Fluxo Principal
+    1 - 
+
+#### Fluxo Alternativo
+    1 - 
+
 # Diagrama de Classes
 
 # Diagramas de Sequência

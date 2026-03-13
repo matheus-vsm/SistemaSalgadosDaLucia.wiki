@@ -157,7 +157,7 @@
 
 ***
 
-| Identificação | CSU06 - Fazer Login e Logout |
+| Identificação | CSU006 - Fazer Login e Logout |
 |-------------|-------------|
 | Função: | Permitir que o usuário acesse e saia do sistema |
 | Atores: | Admin, Funcionário |
@@ -190,7 +190,7 @@
 
 ***
 
-| Identificação | CSU07 - Visualizar Histórico de Pedidos |
+| Identificação | CSU007 - Visualizar Histórico de Pedidos |
 |-------------|-------------|
 | Função: | Permitir a visualização do histórico de pedidos com filtros |
 | Atores: | Admin, Funcionário |
@@ -215,7 +215,7 @@
 
 ***
 
-| Identificação | CSU08 - Visualizar Histórico de Compras |
+| Identificação | CSU008 - Visualizar Histórico de Compras |
 |-------------|-------------|
 | Função: | Permitir a visualização do histórico de compras com filtros |
 | Atores: | Admin, Funcionário |
@@ -240,7 +240,7 @@
 
 ***
 
-| Identificação | CSU09 - Controlar Estoque |
+| Identificação | CSU009 - Controlar Estoque |
 |-------------|-------------|
 | Função: | Permitir o controle do estoque de salgados congelados |
 | Atores: | Admin, Funcionário |
@@ -274,7 +274,7 @@
 
 ***
 
-| Identificação | CSU10 - Visualizar/Gerar Relatórios |
+| Identificação | CSU010 - Visualizar/Gerar Relatórios |
 |-------------|-------------|
 | Função: | Permitir a visualização e exportação de relatórios do sistema |
 | Atores: | Admin |
@@ -306,7 +306,7 @@
 
 ***
 
-| Identificação | CSU11 - Controlar Pedidos |
+| Identificação | CSU011 - Controlar Pedidos |
 |-------------|-------------|
 | Função: | Permitir o controle e atualização do status dos pedidos |
 | Atores: | Admin, Funcionário |
@@ -340,7 +340,7 @@
 
 ***
 
-| Identificação | CSU12 - Controlar Perfis de Acesso de Usuários |
+| Identificação | CSU012 - Controlar Perfis de Acesso de Usuários |
 |-------------|-------------|
 | Função: | Permitir o gerenciamento dos perfis de acesso dos usuários no sistema |
 | Atores: | Admin |

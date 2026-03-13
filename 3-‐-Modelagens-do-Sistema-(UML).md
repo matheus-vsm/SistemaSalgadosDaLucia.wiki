@@ -401,6 +401,130 @@
 
 # Diagrama de Classes
 
+classDiagram
+
+    class Cliente {
+        -Long id
+        -String nome
+        -String telefone
+        -String email
+        -String endereco
+    }
+
+    class Salgado {
+        -Long id
+        -String nome
+        -String descricao
+        -Double precoCongelado
+        -Double precoProcessado
+        -Categoria categoria
+        -StatusSalgado status
+    }
+
+    class ItemPedido {
+        -Long id
+        -Integer quantidade
+        -Double precoUnitario
+        -TipoPreco tipoPreco
+    }
+
+    class Pedido {
+        -Long id
+        -LocalDateTime dataPedido
+        -LocalDate dataEntrega
+        -StatusPedido status
+        -TipoEntrega tipoEntrega
+        -FormaPagamento formaPagamento
+        -Double valorTotal
+    }
+
+    class Compra {
+        -Long id
+        -LocalDateTime dataCompra
+        -Double valorTotal
+        -String observacao
+    }
+
+    class ItemCompra {
+        -Long id
+        -String descricao
+        -Integer quantidade
+        -Double valorUnitario
+    }
+
+    class Estoque {
+        -Long id
+        -Integer quantidade
+    }
+
+    class Usuario {
+        -Long id
+        -String nome
+        -String email
+        -String senha
+        -PerfilUsuario perfil
+    }
+
+    class Categoria {
+        <<enumeration>>
+        FRITO
+        ASSADO
+    }
+
+    class StatusPedido {
+        <<enumeration>>
+        EM_ANDAMENTO
+        CONCLUIDO
+        CANCELADO
+    }
+
+    class StatusSalgado {
+        <<enumeration>>
+        DISPONIVEL
+        INDISPONIVEL
+    }
+
+    class TipoPreco {
+        <<enumeration>>
+        CONGELADO
+        PROCESSADO
+    }
+
+    class TipoEntrega {
+        <<enumeration>>
+        ENTREGA
+        RETIRADA
+    }
+
+    class PerfilUsuario {
+        <<enumeration>>
+        ADMIN
+        FUNCIONARIO
+    }
+
+    class FormaPagamento {
+        <<enumeration>>
+        DEBITO
+        CREDITO
+        PIX
+        DINHEIRO
+        TRANSFERENCIA
+    }
+
+    Cliente "1" --> "0..*" Pedido
+    Pedido "1" --> "1..*" ItemPedido
+    ItemPedido "0..*" --> "1" Salgado
+    Salgado "1" --> "1" Estoque
+    Compra "1" --> "1..*" ItemCompra
+
+    Salgado --> Categoria
+    Salgado --> StatusSalgado
+    ItemPedido --> TipoPreco
+    Pedido --> StatusPedido
+    Pedido --> TipoEntrega
+    Pedido --> FormaPagamento
+    Usuario --> PerfilUsuario
+
 # Diagramas de Sequência
 
 

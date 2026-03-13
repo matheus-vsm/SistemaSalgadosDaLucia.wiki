@@ -6,193 +6,372 @@
 
 | Identificação | CSU001 - Cadastrar Cliente |
 |-------------|-------------|
-| Função: | |
-| Atores: | |
-| Prioridade:| |
-| Pré-Condição: | |
-| Pós-Condição: | |
+| Função: | Permitir o cadastro de novos clientes no sistema |
+| Atores: | Admin, Funcionário |
+| Prioridade:| Alta |
+| Pré-Condição: | Ator estar autenticado no sistema |
+| Pós-Condição: | Cliente cadastrado e disponível no sistema |
 
 #### Fluxo Principal
-    1 - 
+    1 - O Ator acessa a seção de cadastro de clientes
+    2 - O sistema exibe o formulário de cadastro
+    3 - O Ator preenche os dados do cliente (nome, telefone, endereço, e-mail)
+    4 - O Ator confirma o cadastro
+    5 - O sistema valida os dados e salva o cliente
+    6 - O sistema exibe mensagem de sucesso
 
-#### Fluxo Alternativo
-    1 - 
+#### Fluxo Alternativo 1 - Passo 3
+    1 - O Ator preenche algum campo obrigatório incorretamente ou deixa em branco
+    2 - O sistema exibe mensagem de erro indicando o campo inválido
+    3 - O Ator corrige os dados e retorna ao passo 4 do fluxo principal
+
+#### Fluxo Alternativo 2 - Passo 3
+    1 - O Ator tenta cadastrar um cliente com telefone já existente no sistema
+    2 - O sistema exibe mensagem informando que o cliente já está cadastrado
+    3 - O Ator cancela ou corrige o telefone e retorna ao passo 4 do fluxo principal
 
 ***
 
 | Identificação | CSU002 - Cadastrar Produto |
 |-------------|-------------|
-| Função: | |
-| Atores: | |
-| Prioridade:| |
-| Pré-Condição: | |
-| Pós-Condição: | |
+| Função: | Permitir o cadastro de novos produtos no sistema |
+| Atores: | Admin |
+| Prioridade:| Alta |
+| Pré-Condição: | Ator estar autenticado no sistema como Admin |
+| Pós-Condição: | Produto cadastrado e disponível no sistema |
 
 #### Fluxo Principal
-    1 - 
+    1 - O Ator acessa a seção de cadastro de produtos
+    2 - O sistema exibe o formulário de cadastro
+    3 - O Ator preenche os dados do produto (nome, descrição, preço, quantidade em estoque)
+    4 - O Ator confirma o cadastro
+    5 - O sistema valida os dados e salva o produto
+    6 - O sistema exibe mensagem de sucesso
 
-#### Fluxo Alternativo
-    1 - 
+#### Fluxo Alternativo 1 - Passo 3
+    1 - O Ator preenche algum campo obrigatório incorretamente ou deixa em branco
+    2 - O sistema exibe mensagem de erro indicando o campo inválido
+    3 - O Ator corrige os dados e retorna ao passo 4 do fluxo principal
+
+#### Fluxo Alternativo 2 - Passo 3
+    1 - O Ator tenta cadastrar um produto com nome já existente no sistema
+    2 - O sistema exibe mensagem informando que o produto já está cadastrado
+    3 - O Ator cancela ou corrige o nome e retorna ao passo 4 do fluxo principal
 
 ***
 
 | Identificação | CSU003 - Registrar Compras |
 |-------------|-------------|
-| Função: | |
-| Atores: | |
-| Prioridade:| |
-| Pré-Condição: | |
-| Pós-Condição: | |
+| Função: | Permitir o registro de compras de insumos no sistema |
+| Atores: | Admin, Funcionário |
+| Prioridade:| Alta |
+| Pré-Condição: | Ator estar autenticado no sistema |
+| Pós-Condição: | Compra registrada e disponível no histórico de compras |
 
 #### Fluxo Principal
-    1 - 
+    1 - O Ator acessa a seção de registro de compras
+    2 - O sistema exibe o formulário de registro
+    3 - O Ator preenche os dados da compra (insumo, quantidade, valor e data)
+    4 - O Ator confirma o registro
+    5 - O sistema valida os dados e salva a compra
+    6 - O sistema exibe mensagem de sucesso
 
-#### Fluxo Alternativo
-    1 - 
+#### Fluxo Alternativo 1 - Passo 3
+    1 - O Ator preenche algum campo obrigatório incorretamente ou deixa em branco
+    2 - O sistema exibe mensagem de erro indicando o campo inválido
+    3 - O Ator corrige os dados e retorna ao passo 4 do fluxo principal
+
+#### Fluxo Alternativo 2 - Passo 4
+    1 - O Ator cancela o registro antes de confirmar
+    2 - O sistema descarta os dados preenchidos
+    3 - O sistema retorna para a tela anterior sem salvar nenhuma informação
 
 ***
 
 | Identificação | CSU004 - Registrar Pedidos |
 |-------------|-------------|
-| Função: | |
-| Atores: | |
-| Prioridade:| |
-| Pré-Condição: | |
-| Pós-Condição: | |
+| Função: | Permitir o registro de novos pedidos no sistema |
+| Atores: | Admin, Funcionário |
+| Prioridade:| Alta |
+| Pré-Condição: | Ator estar autenticado no sistema e cliente cadastrado |
+| Pós-Condição: | Pedido registrado com status pendente e disponível no sistema |
 
 #### Fluxo Principal
-    1 - 
+    1 - O Ator acessa a seção de registro de pedidos
+    2 - O sistema exibe o formulário de registro
+    3 - O Ator seleciona o cliente vinculado ao pedido
+    4 - O Ator seleciona os produtos e suas respectivas quantidades
+    5 - O Ator preenche a data de entrega/retirada e a forma de entrega (entrega ou retirada)
+    6 - O Ator seleciona a forma de pagamento (débito, crédito, pix, dinheiro ou transferência)
+    7 - O Ator confirma o registro
+    8 - O sistema valida os dados, salva o pedido com status pendente e atualiza o estoque
+    9 - O sistema exibe mensagem de sucesso
 
-#### Fluxo Alternativo
-    1 - 
+#### Fluxo Alternativo 1 - Passo 3
+    1 - O Ator não encontra o cliente na lista
+    2 - O sistema oferece a opção de cadastrar um novo cliente
+    3 - O Ator cadastra o cliente e retorna ao passo 3 do fluxo principal
+
+#### Fluxo Alternativo 2 - Passo 4
+    1 - O Ator seleciona uma quantidade maior do que a disponível em estoque
+    2 - O sistema exibe mensagem informando que o estoque é insuficiente
+    3 - O Ator ajusta a quantidade e retorna ao passo 5 do fluxo principal
+
+#### Fluxo Alternativo 3 - Passo 7
+    1 - O Ator cancela o registro antes de confirmar
+    2 - O sistema descarta os dados preenchidos
+    3 - O sistema retorna para a tela anterior sem salvar nenhuma informação
 
 ***
 
 | Identificação | CSU005 - Cadastrar Usuários |
 |-------------|-------------|
-| Função: | |
-| Atores: | |
-| Prioridade:| |
-| Pré-Condição: | |
-| Pós-Condição: | |
+| Função: | Permitir o cadastro de novos usuários no sistema |
+| Atores: | Admin |
+| Prioridade:| Alta |
+| Pré-Condição: | Ator estar autenticado no sistema como Admin |
+| Pós-Condição: | Usuário cadastrado e disponível no sistema |
 
 #### Fluxo Principal
-    1 - 
+    1 - O Ator acessa a seção de cadastro de usuários
+    2 - O sistema exibe o formulário de cadastro
+    3 - O Ator preenche os dados do usuário (nome, e-mail, senha e perfil de acesso)
+    4 - O Ator confirma o cadastro
+    5 - O sistema valida os dados e salva o usuário
+    6 - O sistema exibe mensagem de sucesso
 
-#### Fluxo Alternativo
-    1 - 
+#### Fluxo Alternativo 1 - Passo 3
+    1 - O Ator preenche algum campo obrigatório incorretamente ou deixa em branco
+    2 - O sistema exibe mensagem de erro indicando o campo inválido
+    3 - O Ator corrige os dados e retorna ao passo 4 do fluxo principal
+
+#### Fluxo Alternativo 2 - Passo 3
+    1 - O Ator tenta cadastrar um usuário com e-mail já existente no sistema
+    2 - O sistema exibe mensagem informando que o e-mail já está em uso
+    3 - O Ator cancela ou corrige o e-mail e retorna ao passo 4 do fluxo principal
+
+#### Fluxo Alternativo 3 - Passo 4
+    1 - O Ator cancela o cadastro antes de confirmar
+    2 - O sistema descarta os dados preenchidos
+    3 - O sistema retorna para a tela anterior sem salvar nenhuma informação
 
 ***
 
-| Identificação | CSU006 - Fazer Login e Logout |
+| Identificação | CSU06 - Fazer Login e Logout |
 |-------------|-------------|
-| Função: | |
-| Atores: | |
-| Prioridade:| |
-| Pré-Condição: | |
-| Pós-Condição: | |
+| Função: | Permitir que o usuário acesse e saia do sistema |
+| Atores: | Admin, Funcionário |
+| Prioridade:| Alta |
+| Pré-Condição: | Usuário cadastrado no sistema |
+| Pós-Condição: | Usuário autenticado e com acesso ao sistema ou sessão encerrada |
 
-#### Fluxo Principal
-    1 - 
+#### Fluxo Principal - Login
+    1 - O Ator acessa a tela de login
+    2 - O sistema exibe o formulário de login
+    3 - O Ator preenche e-mail e senha
+    4 - O Ator confirma o login
+    5 - O sistema valida as credenciais e inicia a sessão
+    6 - O sistema redireciona o Ator para a tela inicial
 
-#### Fluxo Alternativo
-    1 - 
+#### Fluxo Principal - Logout
+    1 - O Ator acessa a opção de logout
+    2 - O sistema encerra a sessão do Ator
+    3 - O sistema redireciona o Ator para a tela de login
+
+#### Fluxo Alternativo 1 - Passo 3
+    1 - O Ator preenche e-mail ou senha incorretamente
+    2 - O sistema exibe mensagem de erro informando credenciais inválidas
+    3 - O Ator corrige os dados e retorna ao passo 4 do fluxo principal
+
+#### Fluxo Alternativo 2 - Passo 3
+    1 - O Ator deixa e-mail ou senha em branco
+    2 - O sistema exibe mensagem de erro indicando o campo obrigatório
+    3 - O Ator preenche os dados e retorna ao passo 4 do fluxo principal
 
 ***
 
-| Identificação | CSU007 - Visualizar Histórico de Pedidos |
+| Identificação | CSU07 - Visualizar Histórico de Pedidos |
 |-------------|-------------|
-| Função: | |
-| Atores: | |
-| Prioridade:| |
-| Pré-Condição: | |
-| Pós-Condição: | |
+| Função: | Permitir a visualização do histórico de pedidos com filtros |
+| Atores: | Admin, Funcionário |
+| Prioridade:| Alta |
+| Pré-Condição: | Ator estar autenticado no sistema |
+| Pós-Condição: | Histórico de pedidos exibido conforme filtros aplicados |
 
 #### Fluxo Principal
-    1 - 
+    1 - O Ator acessa a seção de histórico de pedidos
+    2 - O sistema exibe a lista de todos os pedidos
+    3 - O Ator aplica filtros desejados (cliente, data fixa ou intervalo, status)
+    4 - O sistema exibe os pedidos conforme os filtros aplicados
 
-#### Fluxo Alternativo
-    1 - 
+#### Fluxo Alternativo 1 - Passo 3
+    1 - O Ator não aplica nenhum filtro
+    2 - O sistema exibe todos os pedidos cadastrados sem filtro
+
+#### Fluxo Alternativo 2 - Passo 4
+    1 - Nenhum pedido é encontrado com os filtros aplicados
+    2 - O sistema exibe mensagem informando que nenhum pedido foi encontrado
+    3 - O Ator ajusta os filtros e retorna ao passo 4 do fluxo principal
 
 ***
 
-| Identificação | CSU008 - Visualizar Histórico de Compras |
+| Identificação | CSU08 - Visualizar Histórico de Compras |
 |-------------|-------------|
-| Função: | |
-| Atores: | |
-| Prioridade:| |
-| Pré-Condição: | |
-| Pós-Condição: | |
+| Função: | Permitir a visualização do histórico de compras com filtros |
+| Atores: | Admin, Funcionário |
+| Prioridade:| Alta |
+| Pré-Condição: | Ator estar autenticado no sistema |
+| Pós-Condição: | Histórico de compras exibido conforme filtros aplicados |
 
 #### Fluxo Principal
-    1 - 
+    1 - O Ator acessa a seção de histórico de compras
+    2 - O sistema exibe a lista de todas as compras
+    3 - O Ator aplica filtros desejados (data fixa ou intervalo)
+    4 - O sistema exibe as compras conforme os filtros aplicados
 
-#### Fluxo Alternativo
-    1 - 
+#### Fluxo Alternativo 1 - Passo 3
+    1 - O Ator não aplica nenhum filtro
+    2 - O sistema exibe todas as compras cadastradas sem filtro
+
+#### Fluxo Alternativo 2 - Passo 4
+    1 - Nenhuma compra é encontrada com os filtros aplicados
+    2 - O sistema exibe mensagem informando que nenhuma compra foi encontrada
+    3 - O Ator ajusta os filtros e retorna ao passo 4 do fluxo principal
 
 ***
 
-| Identificação | CSU009 - Controlar Estoque |
+| Identificação | CSU09 - Controlar Estoque |
 |-------------|-------------|
-| Função: | |
-| Atores: | |
-| Prioridade:| |
-| Pré-Condição: | |
-| Pós-Condição: | |
+| Função: | Permitir o controle do estoque de salgados congelados |
+| Atores: | Admin, Funcionário |
+| Prioridade:| Alta |
+| Pré-Condição: | Ator estar autenticado no sistema |
+| Pós-Condição: | Estoque atualizado e disponível no sistema |
 
 #### Fluxo Principal
-    1 - 
+    1 - O Ator acessa a seção de controle de estoque
+    2 - O sistema exibe a lista de produtos e suas respectivas quantidades em estoque
+    3 - O Ator seleciona o produto que deseja atualizar
+    4 - O Ator informa a quantidade a ser adicionada ou removida
+    5 - O Ator confirma a atualização
+    6 - O sistema valida os dados e atualiza o estoque
+    7 - O sistema exibe mensagem de sucesso
 
-#### Fluxo Alternativo
-    1 - 
+#### Fluxo Alternativo 1 - Passo 4
+    1 - O Ator informa uma quantidade inválida (negativa ou zero)
+    2 - O sistema exibe mensagem de erro indicando o valor inválido
+    3 - O Ator corrige a quantidade e retorna ao passo 5 do fluxo principal
+
+#### Fluxo Alternativo 2 - Passo 4
+    1 - O Ator tenta remover uma quantidade maior do que a disponível em estoque
+    2 - O sistema exibe mensagem informando que o estoque é insuficiente
+    3 - O Ator ajusta a quantidade e retorna ao passo 5 do fluxo principal
+
+#### Fluxo Alternativo 3 - Passo 5
+    1 - O Ator cancela a atualização antes de confirmar
+    2 - O sistema descarta os dados preenchidos
+    3 - O sistema retorna para a tela anterior sem salvar nenhuma informação
 
 ***
 
-| Identificação | CSU010 - Visualizar/Gerar Relatórios |
+| Identificação | CSU10 - Visualizar/Gerar Relatórios |
 |-------------|-------------|
-| Função: | |
-| Atores: | |
-| Prioridade:| |
-| Pré-Condição: | |
-| Pós-Condição: | |
+| Função: | Permitir a visualização e exportação de relatórios do sistema |
+| Atores: | Admin |
+| Prioridade:| Média |
+| Pré-Condição: | Ator estar autenticado no sistema como Admin |
+| Pós-Condição: | Relatório exibido na tela ou exportado em Excel ou PDF |
 
 #### Fluxo Principal
-    1 - 
+    1 - O Ator acessa a seção de relatórios
+    2 - O sistema exibe as opções de relatórios disponíveis (produto mais vendido e faturamento)
+    3 - O Ator seleciona o relatório desejado
+    4 - O Ator aplica os filtros desejados (data fixa ou intervalo)
+    5 - O sistema processa e exibe o relatório na tela
 
-#### Fluxo Alternativo
-    1 - 
+#### Fluxo Alternativo 1 - Passo 4
+    1 - O Ator não aplica nenhum filtro
+    2 - O sistema exibe o relatório com todos os dados disponíveis sem filtro
+
+#### Fluxo Alternativo 2 - Passo 5
+    1 - O Ator opta por exportar o relatório
+    2 - O sistema exibe as opções de exportação (Excel ou PDF)
+    3 - O Ator seleciona o formato desejado
+    4 - O sistema gera e realiza o download do arquivo
+
+#### Fluxo Alternativo 3 - Passo 5
+    1 - Nenhum dado é encontrado com os filtros aplicados
+    2 - O sistema exibe mensagem informando que não há dados para o período selecionado
+    3 - O Ator ajusta os filtros e retorna ao passo 5 do fluxo principal
 
 ***
 
-| Identificação | CSU011 - Controlar Pedidos |
+| Identificação | CSU11 - Controlar Pedidos |
 |-------------|-------------|
-| Função: | |
-| Atores: | |
-| Prioridade:| |
-| Pré-Condição: | |
-| Pós-Condição: | |
+| Função: | Permitir o controle e atualização do status dos pedidos |
+| Atores: | Admin, Funcionário |
+| Prioridade:| Alta |
+| Pré-Condição: | Ator estar autenticado no sistema e pedido cadastrado |
+| Pós-Condição: | Status do pedido atualizado no sistema |
 
 #### Fluxo Principal
-    1 - 
+    1 - O Ator acessa a seção de controle de pedidos
+    2 - O sistema exibe a lista de pedidos com seus respectivos status
+    3 - O Ator seleciona o pedido que deseja atualizar
+    4 - O sistema exibe os detalhes do pedido
+    5 - O Ator atualiza o status do pedido (pendente → confirmado → pronto → entregue/retirado)
+    6 - O Ator confirma a atualização
+    7 - O sistema salva o novo status e exibe mensagem de sucesso
 
-#### Fluxo Alternativo
-    1 - 
+#### Fluxo Alternativo 1 - Passo 2
+    1 - O Ator aplica filtros para localizar o pedido (cliente, data ou status)
+    2 - O sistema exibe os pedidos conforme os filtros aplicados
+    3 - O Ator seleciona o pedido e retorna ao passo 4 do fluxo principal
+
+#### Fluxo Alternativo 2 - Passo 5
+    1 - O Ator tenta retroceder o status do pedido para um status anterior
+    2 - O sistema exibe mensagem informando que o status não pode ser revertido
+    3 - O Ator cancela ou confirma o status atual e retorna ao passo 6 do fluxo principal
+
+#### Fluxo Alternativo 3 - Passo 6
+    1 - O Ator cancela a atualização antes de confirmar
+    2 - O sistema descarta a alteração
+    3 - O sistema retorna para a tela anterior sem salvar nenhuma informação
 
 ***
 
-| Identificação | CSU012 - Controlar Perfis de Acesso de Usuários |
+| Identificação | CSU12 - Controlar Perfis de Acesso de Usuários |
 |-------------|-------------|
-| Função: | |
-| Atores: | |
-| Prioridade:| |
-| Pré-Condição: | |
-| Pós-Condição: | |
+| Função: | Permitir o gerenciamento dos perfis de acesso dos usuários no sistema |
+| Atores: | Admin |
+| Prioridade:| Média |
+| Pré-Condição: | Ator estar autenticado no sistema como Admin |
+| Pós-Condição: | Perfil de acesso do usuário atualizado no sistema |
 
 #### Fluxo Principal
-    1 - 
+    1 - O Ator acessa a seção de controle de perfis de acesso
+    2 - O sistema exibe a lista de usuários cadastrados e seus respectivos perfis
+    3 - O Ator seleciona o usuário que deseja atualizar
+    4 - O sistema exibe os detalhes do usuário e seu perfil atual
+    5 - O Ator altera o perfil de acesso do usuário (Admin ou Funcionário)
+    6 - O Ator confirma a alteração
+    7 - O sistema salva o novo perfil e exibe mensagem de sucesso
 
-#### Fluxo Alternativo
-    1 - 
+#### Fluxo Alternativo 1 - Passo 3
+    1 - O Ator não encontra o usuário na lista
+    2 - O Ator aplica filtros para localizar o usuário (nome ou e-mail)
+    3 - O sistema exibe os usuários conforme os filtros aplicados
+    4 - O Ator seleciona o usuário e retorna ao passo 4 do fluxo principal
+
+#### Fluxo Alternativo 2 - Passo 5
+    1 - O Ator tenta alterar o perfil do único usuário Admin do sistema
+    2 - O sistema exibe mensagem informando que deve haver ao menos um Admin no sistema
+    3 - O Ator cancela a alteração e retorna ao passo 2 do fluxo principal
+
+#### Fluxo Alternativo 3 - Passo 6
+    1 - O Ator cancela a alteração antes de confirmar
+    2 - O sistema descarta a alteração
+    3 - O sistema retorna para a tela anterior sem salvar nenhuma informação
 
 ***
 

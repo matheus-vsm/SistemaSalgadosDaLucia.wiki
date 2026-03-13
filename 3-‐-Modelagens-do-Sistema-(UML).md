@@ -401,6 +401,7 @@
 
 # Diagrama de Classes
 
+```mermaid
 classDiagram
 
     class Cliente {
@@ -524,6 +525,7 @@ classDiagram
     Pedido --> TipoEntrega
     Pedido --> FormaPagamento
     Usuario --> PerfilUsuario
+```
 
 # Diagramas de Sequência
 

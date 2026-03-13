@@ -1,3 +1,5 @@
+## [Home ‐ Salgados da Lúcia Kojima](https://github.com/matheus-vsm/SistemaSalgadosDaLucia/wiki/Home-%E2%80%90-Salgados-da-L%C3%BAcia-Kojima)
+
 ## [1 ‐ Entendimento do Problema](https://github.com/matheus-vsm/SistemaSalgadosDaLucia/wiki/1-%E2%80%90-Entendimento-do-Problema)
 
 ## [2 - Requisitos](https://github.com/matheus-vsm/SistemaSalgadosDaLucia/wiki/2-%E2%80%90-Requisitos)

@@ -4,6 +4,8 @@
 
 ## Especificação dos Casos de Uso
 
+### CSU001 - Cadastrar Cliente
+
 | Identificação | CSU001 - Cadastrar Cliente |
 |-------------|-------------|
 | Função: | Permitir o cadastro de novos clientes no sistema |
@@ -31,6 +33,8 @@
     3 - O Ator cancela ou corrige o telefone e retorna ao passo 4 do fluxo principal
 
 ***
+
+### CSU002 - Cadastrar Produto
 
 | Identificação | CSU002 - Cadastrar Produto |
 |-------------|-------------|
@@ -60,6 +64,8 @@
 
 ***
 
+### CSU003 - Registrar Compras
+
 | Identificação | CSU003 - Registrar Compras |
 |-------------|-------------|
 | Função: | Permitir o registro de compras de insumos no sistema |
@@ -87,6 +93,8 @@
     3 - O sistema retorna para a tela anterior sem salvar nenhuma informação
 
 ***
+
+### CSU004 - Registrar Pedidos
 
 | Identificação | CSU004 - Registrar Pedidos |
 |-------------|-------------|
@@ -124,6 +132,8 @@
 
 ***
 
+### CSU005 - Cadastrar Usuários
+
 | Identificação | CSU005 - Cadastrar Usuários |
 |-------------|-------------|
 | Função: | Permitir o cadastro de novos usuários no sistema |
@@ -156,6 +166,8 @@
     3 - O sistema retorna para a tela anterior sem salvar nenhuma informação
 
 ***
+
+### CSU006 - Fazer Login e Logout
 
 | Identificação | CSU006 - Fazer Login e Logout |
 |-------------|-------------|
@@ -190,6 +202,8 @@
 
 ***
 
+### CSU007 - Visualizar Histórico de Pedidos
+
 | Identificação | CSU007 - Visualizar Histórico de Pedidos |
 |-------------|-------------|
 | Função: | Permitir a visualização do histórico de pedidos com filtros |
@@ -215,6 +229,8 @@
 
 ***
 
+### CSU008 - Visualizar Histórico de Compras
+
 | Identificação | CSU008 - Visualizar Histórico de Compras |
 |-------------|-------------|
 | Função: | Permitir a visualização do histórico de compras com filtros |
@@ -239,6 +255,8 @@
     3 - O Ator ajusta os filtros e retorna ao passo 4 do fluxo principal
 
 ***
+
+### CSU009 - Controlar Estoque
 
 | Identificação | CSU009 - Controlar Estoque |
 |-------------|-------------|
@@ -274,6 +292,8 @@
 
 ***
 
+### CSU010 - Visualizar/Gerar Relatórios
+
 | Identificação | CSU010 - Visualizar/Gerar Relatórios |
 |-------------|-------------|
 | Função: | Permitir a visualização e exportação de relatórios do sistema |
@@ -305,6 +325,8 @@
     3 - O Ator ajusta os filtros e retorna ao passo 5 do fluxo principal
 
 ***
+
+### CSU011 - Controlar Pedidos
 
 | Identificação | CSU011 - Controlar Pedidos |
 |-------------|-------------|
@@ -339,6 +361,8 @@
     3 - O sistema retorna para a tela anterior sem salvar nenhuma informação
 
 ***
+
+### CSU012 - Controlar Perfis de Acesso de Usuários
 
 | Identificação | CSU012 - Controlar Perfis de Acesso de Usuários |
 |-------------|-------------|

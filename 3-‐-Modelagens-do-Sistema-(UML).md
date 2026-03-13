@@ -338,15 +338,15 @@
 
 #### Fluxo Principal
     1 - O Ator acessa a seção de controle de pedidos
-    2 - O sistema exibe a lista de pedidos com seus respectivos status
+    2 - O sistema exibe a lista de pedidos com o status "Em Andamento"
     3 - O Ator seleciona o pedido que deseja atualizar
     4 - O sistema exibe os detalhes do pedido
-    5 - O Ator atualiza o status do pedido (pendente → confirmado → pronto → entregue/retirado)
+    5 - O Ator atualiza o status do pedido (em andamento → concluído ou em andamento → cancelado)
     6 - O Ator confirma a atualização
     7 - O sistema salva o novo status e exibe mensagem de sucesso
 
 #### Fluxo Alternativo 1 - Passo 2
-    1 - O Ator aplica filtros para localizar o pedido (cliente, data ou status)
+    1 - O Ator aplica filtros para localizar o pedido (cliente ou data)
     2 - O sistema exibe os pedidos conforme os filtros aplicados
     3 - O Ator seleciona o pedido e retorna ao passo 4 do fluxo principal
 

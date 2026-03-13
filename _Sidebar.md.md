@@ -28,7 +28,7 @@
 
 **[Diagramas de Sequência](#diagramas-de-sequência)**
 
-## 4 - Modelo de Banco de Dados
+[Modelo de Banco de Dados](#modelo-de-banco-de-dados)
 - [DER](#der)
 - [Modelo Lógico](#modelo-lógico)
 - [Modelo Físico](#modelo-físico)

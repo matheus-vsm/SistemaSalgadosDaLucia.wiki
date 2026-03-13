@@ -1,11 +1,11 @@
 ## [1 ‐ Entendimento do Problema](https://github.com/matheus-vsm/SistemaSalgadosDaLucia/wiki/1-%E2%80%90-Entendimento-do-Problema)
 
-## 2 - Requisitos
+## [2 - Requisitos](https://github.com/matheus-vsm/SistemaSalgadosDaLucia/wiki/2-%E2%80%90-Requisitos)
 
 - [1.1 Requisitos Funcionais](#11-requisitos-funcionais)
 - [1.2 Requisitos Não Funcionais](#12-requisitos-não-funcionais)
 
-## 3 - Modelagens do Sistema (UML)
+## [3 - Modelagens do Sistema (UML)](https://github.com/matheus-vsm/SistemaSalgadosDaLucia/wiki/3-%E2%80%90-Modelagens-do-Sistema-(UML))
 
 **[Diagrama de Casos de Uso](#diagrama-de-casos-de-uso)**
 - [Especificação dos Casos de Uso](#especificação-dos-casos-de-uso)

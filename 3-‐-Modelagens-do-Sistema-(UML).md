@@ -408,60 +408,81 @@ classDiagram
         -Long id
         -String nome
         -String telefone
-        -String email
-        -String endereco
+        -Endereco endereco
+    }
+
+    class Endereco {
+        -String logradouro
+        -String numero
+        -String complemento
+        -String bairro
+        -String cep
+        -String cidade
+        -String uf
     }
 
     class Salgado {
         -Long id
         -String nome
         -String descricao
-        -Double precoCongelado
-        -Double precoProcessado
+        -Double precoCentoCongelado
+        -Double precoCentoProcessado
         -Categoria categoria
         -StatusSalgado status
+        +verificarDisponibilidade() boolean
     }
 
     class ItemPedido {
         -Long id
         -Integer quantidade
         -Double precoUnitario
+        -Double subTotal
         -TipoPreco tipoPreco
+        +calcularPrecos() void
     }
 
     class Pedido {
         -Long id
-        -LocalDateTime dataPedido
+        -LocalDate dataPedido
         -LocalDate dataEntrega
+        -String enderecoEntrega
         -StatusPedido status
         -TipoEntrega tipoEntrega
         -FormaPagamento formaPagamento
         -Double valorTotal
+        +gerarData() void
+        +resolverEnderecoEntrega() void
+        +calcularValorTotal() void
     }
 
     class Compra {
         -Long id
-        -LocalDateTime dataCompra
+        -LocalDate dataCompra
         -Double valorTotal
         -String observacao
+        +calcularValorTotal() void
     }
 
     class ItemCompra {
         -Long id
-        -String descricao
+        -String nome
         -Integer quantidade
         -Double valorUnitario
+        -Double subTotal
+        +calcularSubTotal() void
     }
 
     class Estoque {
         -Long id
         -Integer quantidade
+        +atualizarEstoque(quantidade: Integer) void
+        +verificarEstoque() boolean
     }
 
     class Usuario {
         -Long id
         -String nome
-        -String email
+        -String login
         -String senha
         -PerfilUsuario perfil
     }
@@ -513,7 +534,9 @@ classDiagram
     }
 
     Cliente "1" --> "0..*" Pedido
+    Cliente *-- Endereco
     Pedido "1" --> "1..*" ItemPedido
+    Pedido *-- Endereco
     ItemPedido "0..*" --> "1" Salgado
     Salgado "1" --> "1" Estoque
     Compra "1" --> "1..*" ItemCompra

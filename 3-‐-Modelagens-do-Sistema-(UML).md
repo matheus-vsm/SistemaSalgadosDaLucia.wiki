@@ -444,12 +444,14 @@ classDiagram
     class Pedido {
         -Long id
         -LocalDate dataPedido
-        -LocalDate dataEntrega
+        -LocalDateTime dataEntrega
         -String enderecoEntrega
+        -Endereco endereco
         -StatusPedido status
         -TipoEntrega tipoEntrega
         -FormaPagamento formaPagamento
         -Double valorTotal
+        -Usuario usuario
         +gerarData() void
         +resolverEnderecoEntrega() void
         +calcularValorTotal() void
@@ -540,6 +542,7 @@ classDiagram
     ItemPedido "0..*" --> "1" Salgado
     Salgado "1" --> "1" Estoque
     Compra "1" --> "1..*" ItemCompra
+    Usuario "1" --> "0..*" Pedido
 
     Salgado --> Categoria
     Salgado --> StatusSalgado
@@ -556,6 +559,99 @@ classDiagram
 Modelo de Banco de Dados
 
 DER
+
+```mermaid
+erDiagram
+    CLIENTE {
+        BIGINT id PK
+        VARCHAR nome
+        VARCHAR telefone
+        VARCHAR logradouro
+        VARCHAR numero
+        VARCHAR complemento
+        VARCHAR bairro
+        VARCHAR cep
+        VARCHAR cidade
+        CHAR uf
+    }
+
+    SALGADO {
+        BIGINT id PK
+        VARCHAR nome
+        VARCHAR descricao
+        DECIMAL preco_cento_congelado
+        DECIMAL preco_cento_processado
+        ENUM categoria
+        ENUM status
+    }
+
+    ESTOQUE {
+        BIGINT id PK
+        BIGINT salgado_id FK
+        INT quantidade
+    }
+
+    ITEM_PEDIDO {
+        BIGINT id PK
+        BIGINT pedido_id FK
+        BIGINT salgado_id FK
+        INT quantidade
+        DECIMAL preco_unitario
+        DECIMAL sub_total
+        ENUM tipo_preco
+    }
+
+    PEDIDO {
+        BIGINT id PK
+        BIGINT cliente_id FK
+        BIGINT usuario_id FK
+        DATE data_pedido
+        DATETIME data_entrega
+        VARCHAR endereco_entrega
+        VARCHAR logradouro
+        VARCHAR numero
+        VARCHAR complemento
+        VARCHAR bairro
+        VARCHAR cep
+        VARCHAR cidade
+        CHAR uf
+        ENUM status
+        ENUM tipo_entrega
+        ENUM forma_pagamento
+        DECIMAL valor_total
+    }
+
+    COMPRA {
+        BIGINT id PK
+        DATE data_compra
+        DECIMAL valor_total
+        VARCHAR observacao
+    }
+
+    ITEM_COMPRA {
+        BIGINT id PK
+        BIGINT compra_id FK
+        VARCHAR nome
+        INT quantidade
+        DECIMAL valor_unitario
+        DECIMAL sub_total
+    }
+
+    USUARIO {
+        BIGINT id PK
+        VARCHAR nome
+        VARCHAR login
+        VARCHAR senha
+        ENUM perfil
+    }
+
+    CLIENTE ||--o{ PEDIDO : "realiza"
+    USUARIO ||--o{ PEDIDO : "registra"
+    PEDIDO ||--|{ ITEM_PEDIDO : "contem"
+    SALGADO ||--|{ ITEM_PEDIDO : "compoe"
+    SALGADO ||--|| ESTOQUE : "possui"
+    COMPRA ||--|{ ITEM_COMPRA : "contem"
+```
 
 Modelo lógico
 

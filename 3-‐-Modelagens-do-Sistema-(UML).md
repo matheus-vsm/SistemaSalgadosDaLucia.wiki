@@ -555,10 +555,11 @@ classDiagram
 
 # Diagramas de Sequência
 
+-
 
-Modelo de Banco de Dados
+# Modelos de Banco de Dados
 
-DER
+## Diagrama Entidade-Relacionamento (DER)
 
 ```mermaid
 erDiagram
@@ -653,6 +654,210 @@ erDiagram
     COMPRA ||--|{ ITEM_COMPRA : "contem"
 ```
 
-Modelo lógico
+## Modelo lógico
 
-Modelo físico
+```mermaid
+erDiagram
+    CLIENTE {
+        BIGINT id PK
+        VARCHAR(100) nome
+        VARCHAR(20) telefone
+        VARCHAR(150) logradouro
+        VARCHAR(10) numero
+        VARCHAR(100) complemento
+        VARCHAR(100) bairro
+        VARCHAR(10) cep
+        VARCHAR(100) cidade
+        CHAR(2) uf
+    }
+
+    SALGADO {
+        BIGINT id PK
+        VARCHAR(100) nome
+        VARCHAR(255) descricao
+        DOUBLE preco_cento_congelado
+        DOUBLE preco_cento_processado
+        VARCHAR(10) categoria
+        VARCHAR(20) status
+    }
+
+    ESTOQUE {
+        BIGINT id PK
+        BIGINT salgado_id FK
+        INT quantidade
+    }
+
+    ITEM_PEDIDO {
+        BIGINT id PK
+        BIGINT pedido_id FK
+        BIGINT salgado_id FK
+        INT quantidade
+        DOUBLE preco_unitario
+        DOUBLE sub_total
+        VARCHAR(20) tipo_preco
+    }
+
+    PEDIDO {
+        BIGINT id PK
+        BIGINT cliente_id FK
+        BIGINT usuario_id FK
+        DATE data_pedido
+        DATETIME data_entrega
+        VARCHAR(150) logradouro
+        VARCHAR(10) numero
+        VARCHAR(100) complemento
+        VARCHAR(100) bairro
+        VARCHAR(10) cep
+        VARCHAR(100) cidade
+        CHAR(2) uf
+        VARCHAR(20) status
+        VARCHAR(20) tipo_entrega
+        VARCHAR(20) forma_pagamento
+        DOUBLE valor_total
+    }
+
+    COMPRA {
+        BIGINT id PK
+        DATE data_compra
+        DOUBLE valor_total
+        VARCHAR(255) observacao
+    }
+
+    ITEM_COMPRA {
+        BIGINT id PK
+        BIGINT compra_id FK
+        VARCHAR(100) nome
+        INT quantidade
+        DOUBLE valor_unitario
+        DOUBLE sub_total
+    }
+
+    USUARIO {
+        BIGINT id PK
+        VARCHAR(100) nome
+        VARCHAR(50) login
+        VARCHAR(255) senha
+        VARCHAR(20) perfil
+    }
+
+    CLIENTE ||--o{ PEDIDO : "realiza"
+    USUARIO ||--o{ PEDIDO : "registra"
+    PEDIDO ||--|{ ITEM_PEDIDO : "contem"
+    SALGADO ||--|{ ITEM_PEDIDO : "compoe"
+    SALGADO ||--|| ESTOQUE : "possui"
+    COMPRA ||--|{ ITEM_COMPRA : "contem"
+```
+
+## Modelo Físico
+
+### V1 - Criação da Tabela Usuario
+```sql
+CREATE TABLE usuario (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    nome VARCHAR(100) NOT NULL,
+    login VARCHAR(50) NOT NULL UNIQUE,
+    senha VARCHAR(255) NOT NULL,
+    perfil VARCHAR(20) NOT NULL
+);
+```
+
+### V2 - Criação da Tabela Cliente
+```sql
+CREATE TABLE cliente (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    nome VARCHAR(100) NOT NULL,
+    telefone VARCHAR(20) NOT NULL,
+    logradouro VARCHAR(150),
+    numero VARCHAR(10),
+    complemento VARCHAR(100),
+    bairro VARCHAR(100),
+    cep VARCHAR(10),
+    cidade VARCHAR(100),
+    uf CHAR(2)
+);
+```
+
+### V3 - Criação da Tabela Salgado
+```sql
+CREATE TABLE salgado (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    nome VARCHAR(100) NOT NULL UNIQUE,
+    descricao VARCHAR(255),
+    preco_cento_congelado DOUBLE,
+    preco_cento_processado DOUBLE,
+    categoria VARCHAR(10) NOT NULL,
+    status VARCHAR(20) NOT NULL
+);
+```
+
+### V4 - Criação da Tabela Estoque
+```sql
+CREATE TABLE estoque (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    salgado_id BIGINT NOT NULL UNIQUE,
+    quantidade INT NOT NULL DEFAULT 0,
+    CONSTRAINT fk_estoque_salgado FOREIGN KEY (salgado_id) REFERENCES salgado(id)
+);
+```
+
+### V5 - Criação da Tabela Pedido
+```sql
+CREATE TABLE pedido (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    cliente_id BIGINT NOT NULL,
+    usuario_id BIGINT NOT NULL,
+    data_pedido DATE NOT NULL,
+    data_entrega DATETIME NOT NULL,
+    logradouro VARCHAR(150),
+    numero VARCHAR(10),
+    complemento VARCHAR(100),
+    bairro VARCHAR(100),
+    cep VARCHAR(10),
+    cidade VARCHAR(100),
+    uf CHAR(2),
+    status VARCHAR(20) NOT NULL,
+    tipo_entrega VARCHAR(20) NOT NULL,
+    forma_pagamento VARCHAR(20) NOT NULL,
+    valor_total DOUBLE NOT NULL,
+    CONSTRAINT fk_pedido_cliente FOREIGN KEY (cliente_id) REFERENCES cliente(id),
+    CONSTRAINT fk_pedido_usuario FOREIGN KEY (usuario_id) REFERENCES usuario(id)
+);
+```
+
+### V6 - Criação da Tabela Item Pedido
+```sql
+CREATE TABLE item_pedido (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    pedido_id BIGINT NOT NULL,
+    salgado_id BIGINT NOT NULL,
+    quantidade INT NOT NULL,
+    preco_unitario DOUBLE NOT NULL,
+    sub_total DOUBLE NOT NULL,
+    tipo_preco VARCHAR(20) NOT NULL,
+    CONSTRAINT fk_item_pedido_pedido FOREIGN KEY (pedido_id) REFERENCES pedido(id),
+    CONSTRAINT fk_item_pedido_salgado FOREIGN KEY (salgado_id) REFERENCES salgado(id)
+);
+```
+
+### V7 - Criação da Tabela Compra
+```sql
+CREATE TABLE compra (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    data_compra DATE NOT NULL,
+    valor_total DOUBLE NOT NULL,
+    observacao VARCHAR(255)
+);
+```
+
+### V8 - Criação da Tabela Item Compra
+```sql
+CREATE TABLE item_compra (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    compra_id BIGINT NOT NULL,
+    nome VARCHAR(100) NOT NULL,
+    quantidade INT NOT NULL,
+    valor_unitario DOUBLE NOT NULL,
+    sub_total DOUBLE NOT NULL,
+    CONSTRAINT fk_item_compra_compra FOREIGN KEY (compra_id) REFERENCES compra(id)
+);
+```

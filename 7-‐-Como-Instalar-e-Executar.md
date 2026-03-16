@@ -1,6 +1,6 @@
 Como rodar backend
 
-Como rodar frontend (se houver)
+Como rodar frontend
 
 Como configurar o banco
 

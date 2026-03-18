@@ -9,7 +9,7 @@
 
 ## [3 - Regras de Negócio](https://github.com/matheus-vsm/SistemaSalgadosDaLucia/wiki/3-%E2%80%90-Regras-de-Neg%C3%B3cio)
 
-## [4 - Modelagens do Sistema (UML)](https://github.com/matheus-vsm/SistemaSalgadosDaLucia/wiki/3-%E2%80%90-Modelagens-do-Sistema-(UML))
+## [4 - Modelagens do Sistema (UML)](https://github.com/matheus-vsm/SistemaSalgadosDaLucia/wiki/4-%E2%80%90-Modelagens-do-Sistema-(UML))
 
 **[Diagrama de Casos de Uso](#diagrama-de-casos-de-uso)**
 - [Especificação dos Casos de Uso](#especificação-dos-casos-de-uso)

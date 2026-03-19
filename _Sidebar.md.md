@@ -35,4 +35,12 @@
 - [Modelo Lógico](#modelo-lógico)
 - [Modelo Físico](#modelo-físico)
 
+## [5 - Tecnologias](https://github.com/matheus-vsm/SistemaSalgadosDaLucia/wiki/5-%E2%80%90-Tecnologias)
+- [Backend](#backend)
+- [Banco de Dados](#banco-de-dados)
+- [Frontend](#frontend)
+- [Ferramentas](#ferramentas)
+- [Arquitetura](#arquitetura)
+- [Estratégia de Deploy](#estratégia-de-deploy)
+
 ## [6 ‐ Quadro Jira](https://github.com/matheus-vsm/SistemaSalgadosDaLucia/wiki/6-%E2%80%90-Quadro-Jira)

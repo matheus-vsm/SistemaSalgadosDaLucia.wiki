@@ -1,5 +1,3 @@
-# 6 - Quadro Jira
-
 ## Metodologia
 O projeto foi desenvolvido utilizando **Kanban** com conceitos do **Scrum**, sem sprints definidas. O desenvolvimento é organizado em Epics, Stories e Tasks, permitindo flexibilidade no ritmo de desenvolvimento sem perder a organização.
 

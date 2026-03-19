@@ -1,5 +1,3 @@
-# 5 - Tecnologias
-
 ## Backend
 | Tecnologia | Descrição |
 |------------|-----------|

@@ -34,3 +34,5 @@
 - [DER](#der)
 - [Modelo Lógico](#modelo-lógico)
 - [Modelo Físico](#modelo-físico)
+
+## [6 ‐ Quadro Jira](https://github.com/matheus-vsm/SistemaSalgadosDaLucia/wiki/6-%E2%80%90-Quadro-Jira)

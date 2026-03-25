@@ -752,7 +752,7 @@ erDiagram
 
 ### V1 - Criação da Tabela Usuario
 ```sql
-CREATE TABLE usuario (
+CREATE TABLE usuarios (
     id BIGINT AUTO_INCREMENT PRIMARY KEY,
     nome VARCHAR(100) NOT NULL,
     login VARCHAR(50) NOT NULL UNIQUE,
@@ -763,7 +763,7 @@ CREATE TABLE usuario (
 
 ### V2 - Criação da Tabela Cliente
 ```sql
-CREATE TABLE cliente (
+CREATE TABLE clientes (
     id BIGINT AUTO_INCREMENT PRIMARY KEY,
     nome VARCHAR(100) NOT NULL,
     telefone VARCHAR(20) NOT NULL,
@@ -779,7 +779,7 @@ CREATE TABLE cliente (
 
 ### V3 - Criação da Tabela Salgado
 ```sql
-CREATE TABLE salgado (
+CREATE TABLE salgados (
     id BIGINT AUTO_INCREMENT PRIMARY KEY,
     nome VARCHAR(100) NOT NULL UNIQUE,
     descricao VARCHAR(255),
@@ -802,7 +802,7 @@ CREATE TABLE estoque (
 
 ### V5 - Criação da Tabela Pedido
 ```sql
-CREATE TABLE pedido (
+CREATE TABLE pedidos (
     id BIGINT AUTO_INCREMENT PRIMARY KEY,
     cliente_id BIGINT NOT NULL,
     usuario_id BIGINT NOT NULL,
@@ -826,7 +826,7 @@ CREATE TABLE pedido (
 
 ### V6 - Criação da Tabela Item Pedido
 ```sql
-CREATE TABLE item_pedido (
+CREATE TABLE itens_pedido (
     id BIGINT AUTO_INCREMENT PRIMARY KEY,
     pedido_id BIGINT NOT NULL,
     salgado_id BIGINT NOT NULL,
@@ -841,7 +841,7 @@ CREATE TABLE item_pedido (
 
 ### V7 - Criação da Tabela Compra
 ```sql
-CREATE TABLE compra (
+CREATE TABLE compras (
     id BIGINT AUTO_INCREMENT PRIMARY KEY,
     data_compra DATE NOT NULL,
     valor_total DOUBLE NOT NULL,
@@ -851,7 +851,7 @@ CREATE TABLE compra (
 
 ### V8 - Criação da Tabela Item Compra
 ```sql
-CREATE TABLE item_compra (
+CREATE TABLE itens_compra (
     id BIGINT AUTO_INCREMENT PRIMARY KEY,
     compra_id BIGINT NOT NULL,
     nome VARCHAR(100) NOT NULL,

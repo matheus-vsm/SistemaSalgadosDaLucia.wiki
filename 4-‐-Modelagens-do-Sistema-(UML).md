@@ -583,7 +583,7 @@ erDiagram
         DECIMAL preco_cento_congelado
         DECIMAL preco_cento_processado
         ENUM categoria
-        ENUM status
+        BOOLEAN ativo
     }
 
     ESTOQUE {
@@ -678,7 +678,7 @@ erDiagram
         DOUBLE preco_cento_congelado
         DOUBLE preco_cento_processado
         VARCHAR(10) categoria
-        VARCHAR(20) status
+        TINYINT(1) ativo
     }
 
     ESTOQUE {
@@ -786,7 +786,7 @@ CREATE TABLE salgados (
     preco_cento_congelado DOUBLE,
     preco_cento_processado DOUBLE,
     categoria VARCHAR(10) NOT NULL,
-    status VARCHAR(20) NOT NULL
+    ativo TINYINT(1) NOT NULL DEFAULT 1
 );
 ```
 

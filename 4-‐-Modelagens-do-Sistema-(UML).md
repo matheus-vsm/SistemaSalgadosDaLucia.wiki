@@ -796,7 +796,7 @@ CREATE TABLE estoque (
     id BIGINT AUTO_INCREMENT PRIMARY KEY,
     salgado_id BIGINT NOT NULL UNIQUE,
     quantidade INT NOT NULL DEFAULT 0,
-    CONSTRAINT fk_estoque_salgado FOREIGN KEY (salgado_id) REFERENCES salgado(id)
+    CONSTRAINT fk_estoque_salgado FOREIGN KEY (salgado_id) REFERENCES salgados(id)
 );
 ```
 
@@ -819,8 +819,8 @@ CREATE TABLE pedidos (
     tipo_entrega VARCHAR(20) NOT NULL,
     forma_pagamento VARCHAR(20) NOT NULL,
     valor_total DECIMAL(10,2) NOT NULL,
-    CONSTRAINT fk_pedido_cliente FOREIGN KEY (cliente_id) REFERENCES cliente(id),
-    CONSTRAINT fk_pedido_usuario FOREIGN KEY (usuario_id) REFERENCES usuario(id)
+    CONSTRAINT fk_pedido_cliente FOREIGN KEY (cliente_id) REFERENCES clientes(id),
+    CONSTRAINT fk_pedido_usuario FOREIGN KEY (usuario_id) REFERENCES usuarios(id)
 );
 ```
 
@@ -834,8 +834,8 @@ CREATE TABLE itens_pedido (
     preco_unitario DECIMAL(10,2) NOT NULL,
     sub_total DECIMAL(10,2) NOT NULL,
     tipo_preco VARCHAR(20) NOT NULL,
-    CONSTRAINT fk_item_pedido_pedido FOREIGN KEY (pedido_id) REFERENCES pedido(id),
-    CONSTRAINT fk_item_pedido_salgado FOREIGN KEY (salgado_id) REFERENCES salgado(id)
+    CONSTRAINT fk_item_pedido_pedido FOREIGN KEY (pedido_id) REFERENCES pedidos(id),
+    CONSTRAINT fk_item_pedido_salgado FOREIGN KEY (salgado_id) REFERENCES salgados(id)
 );
 ```
 
@@ -858,6 +858,6 @@ CREATE TABLE itens_compra (
     quantidade INT NOT NULL,
     valor_unitario DECIMAL(10,2) NOT NULL,
     sub_total DECIMAL(10,2) NOT NULL,
-    CONSTRAINT fk_item_compra_compra FOREIGN KEY (compra_id) REFERENCES compra(id)
+    CONSTRAINT fk_item_compra_compra FOREIGN KEY (compra_id) REFERENCES compras(id)
 );
 ```

@@ -425,8 +425,8 @@ classDiagram
         -Long id
         -String nome
         -String descricao
-        -Double precoCentoCongelado
-        -Double precoCentoProcessado
+        -BigDecimal precoCentoCongelado
+        -BigDecimal precoCentoProcessado
         -Categoria categoria
         -StatusSalgado status
         +verificarDisponibilidade() boolean
@@ -435,8 +435,8 @@ classDiagram
     class ItemPedido {
         -Long id
         -Integer quantidade
-        -Double precoUnitario
-        -Double subTotal
+        -BigDecimal precoUnitario
+        -BigDecimal subTotal
         -TipoPreco tipoPreco
         +calcularPrecos() void
     }
@@ -450,7 +450,7 @@ classDiagram
         -StatusPedido status
         -TipoEntrega tipoEntrega
         -FormaPagamento formaPagamento
-        -Double valorTotal
+        -BigDecimal valorTotal
         -Usuario usuario
         +gerarData() void
         +resolverEnderecoEntrega() void
@@ -460,7 +460,7 @@ classDiagram
     class Compra {
         -Long id
         -LocalDate dataCompra
-        -Double valorTotal
+        -BigDecimal valorTotal
         -String observacao
         +calcularValorTotal() void
     }
@@ -469,8 +469,8 @@ classDiagram
         -Long id
         -String nome
         -Integer quantidade
-        -Double valorUnitario
-        -Double subTotal
+        -BigDecimal valorUnitario
+        -BigDecimal subTotal
         +calcularSubTotal() void
     }
 
@@ -675,8 +675,8 @@ erDiagram
         BIGINT id PK
         VARCHAR(100) nome
         VARCHAR(255) descricao
-        DOUBLE preco_cento_congelado
-        DOUBLE preco_cento_processado
+        DECIMAL(10,2) preco_cento_congelado
+        DECIMAL(10,2) preco_cento_processado
         VARCHAR(10) categoria
         TINYINT(1) ativo
     }
@@ -692,8 +692,8 @@ erDiagram
         BIGINT pedido_id FK
         BIGINT salgado_id FK
         INT quantidade
-        DOUBLE preco_unitario
-        DOUBLE sub_total
+        DECIMAL(10,2) preco_unitario
+        DECIMAL(10,2) sub_total
         VARCHAR(20) tipo_preco
     }
 
@@ -713,13 +713,13 @@ erDiagram
         VARCHAR(20) status
         VARCHAR(20) tipo_entrega
         VARCHAR(20) forma_pagamento
-        DOUBLE valor_total
+        DECIMAL(10,2) valor_total
     }
 
     COMPRA {
         BIGINT id PK
         DATE data_compra
-        DOUBLE valor_total
+        DECIMAL(10,2) valor_total
         VARCHAR(255) observacao
     }
 
@@ -728,8 +728,8 @@ erDiagram
         BIGINT compra_id FK
         VARCHAR(100) nome
         INT quantidade
-        DOUBLE valor_unitario
-        DOUBLE sub_total
+        DECIMAL(10,2) valor_unitario
+        DECIMAL(10,2) sub_total
     }
 
     USUARIO {
@@ -783,8 +783,8 @@ CREATE TABLE salgados (
     id BIGINT AUTO_INCREMENT PRIMARY KEY,
     nome VARCHAR(100) NOT NULL UNIQUE,
     descricao VARCHAR(255),
-    preco_cento_congelado DOUBLE,
-    preco_cento_processado DOUBLE,
+    preco_cento_congelado DECIMAL(10,2),
+    preco_cento_processado DECIMAL(10,2),
     categoria VARCHAR(10) NOT NULL,
     ativo TINYINT(1) NOT NULL DEFAULT 1
 );
@@ -818,7 +818,7 @@ CREATE TABLE pedidos (
     status VARCHAR(20) NOT NULL,
     tipo_entrega VARCHAR(20) NOT NULL,
     forma_pagamento VARCHAR(20) NOT NULL,
-    valor_total DOUBLE NOT NULL,
+    valor_total DECIMAL(10,2) NOT NULL,
     CONSTRAINT fk_pedido_cliente FOREIGN KEY (cliente_id) REFERENCES cliente(id),
     CONSTRAINT fk_pedido_usuario FOREIGN KEY (usuario_id) REFERENCES usuario(id)
 );
@@ -831,8 +831,8 @@ CREATE TABLE itens_pedido (
     pedido_id BIGINT NOT NULL,
     salgado_id BIGINT NOT NULL,
     quantidade INT NOT NULL,
-    preco_unitario DOUBLE NOT NULL,
-    sub_total DOUBLE NOT NULL,
+    preco_unitario DECIMAL(10,2) NOT NULL,
+    sub_total DECIMAL(10,2) NOT NULL,
     tipo_preco VARCHAR(20) NOT NULL,
     CONSTRAINT fk_item_pedido_pedido FOREIGN KEY (pedido_id) REFERENCES pedido(id),
     CONSTRAINT fk_item_pedido_salgado FOREIGN KEY (salgado_id) REFERENCES salgado(id)
@@ -844,7 +844,7 @@ CREATE TABLE itens_pedido (
 CREATE TABLE compras (
     id BIGINT AUTO_INCREMENT PRIMARY KEY,
     data_compra DATE NOT NULL,
-    valor_total DOUBLE NOT NULL,
+    valor_total DECIMAL(10,2) NOT NULL,
     observacao VARCHAR(255)
 );
 ```
@@ -856,8 +856,8 @@ CREATE TABLE itens_compra (
     compra_id BIGINT NOT NULL,
     nome VARCHAR(100) NOT NULL,
     quantidade INT NOT NULL,
-    valor_unitario DOUBLE NOT NULL,
-    sub_total DOUBLE NOT NULL,
+    valor_unitario DECIMAL(10,2) NOT NULL,
+    sub_total DECIMAL(10,2) NOT NULL,
     CONSTRAINT fk_item_compra_compra FOREIGN KEY (compra_id) REFERENCES compra(id)
 );
 ```

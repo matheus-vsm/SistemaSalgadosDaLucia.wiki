@@ -750,7 +750,7 @@ erDiagram
 
 ## Modelo Físico
 
-### V1 - Criação da Tabela Usuario
+### V1 - Criação da Tabela Usuarios
 ```sql
 CREATE TABLE usuarios (
     id BIGINT AUTO_INCREMENT PRIMARY KEY,
@@ -761,7 +761,7 @@ CREATE TABLE usuarios (
 );
 ```
 
-### V2 - Criação da Tabela Cliente
+### V2 - Criação da Tabela Clientes
 ```sql
 CREATE TABLE clientes (
     id BIGINT AUTO_INCREMENT PRIMARY KEY,
@@ -777,7 +777,7 @@ CREATE TABLE clientes (
 );
 ```
 
-### V3 - Criação da Tabela Salgado
+### V3 - Criação da Tabela Salgados
 ```sql
 CREATE TABLE salgados (
     id BIGINT AUTO_INCREMENT PRIMARY KEY,
@@ -800,7 +800,7 @@ CREATE TABLE estoque (
 );
 ```
 
-### V5 - Criação da Tabela Pedido
+### V5 - Criação da Tabela Pedidos
 ```sql
 CREATE TABLE pedidos (
     id BIGINT AUTO_INCREMENT PRIMARY KEY,
@@ -824,7 +824,7 @@ CREATE TABLE pedidos (
 );
 ```
 
-### V6 - Criação da Tabela Item Pedido
+### V6 - Criação da Tabela Itens Pedido
 ```sql
 CREATE TABLE itens_pedido (
     id BIGINT AUTO_INCREMENT PRIMARY KEY,
@@ -839,7 +839,7 @@ CREATE TABLE itens_pedido (
 );
 ```
 
-### V7 - Criação da Tabela Compra
+### V7 - Criação da Tabela Compras
 ```sql
 CREATE TABLE compras (
     id BIGINT AUTO_INCREMENT PRIMARY KEY,
@@ -849,7 +849,7 @@ CREATE TABLE compras (
 );
 ```
 
-### V8 - Criação da Tabela Item Compra
+### V8 - Criação da Tabela Itens Compra
 ```sql
 CREATE TABLE itens_compra (
     id BIGINT AUTO_INCREMENT PRIMARY KEY,

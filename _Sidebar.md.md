@@ -32,7 +32,6 @@
 
 [Modelo de Banco de Dados](#modelo-de-banco-de-dados)
 - [DER](#der)
-- [Modelo Lógico](#modelo-lógico)
 - [Modelo Físico](#modelo-físico)
 
 ## [5 - Tecnologias](https://github.com/matheus-vsm/SistemaSalgadosDaLucia/wiki/5-%E2%80%90-Tecnologias)

@@ -567,6 +567,7 @@ erDiagram
         BIGINT id PK
         VARCHAR nome
         VARCHAR telefone
+        BOOLEAN ativo
         VARCHAR logradouro
         VARCHAR numero
         VARCHAR complemento
@@ -644,6 +645,7 @@ erDiagram
         VARCHAR login
         VARCHAR senha
         ENUM perfil
+        BOOLEAN ativo
     }
 
     CLIENTE ||--o{ PEDIDO : "realiza"
@@ -662,6 +664,7 @@ erDiagram
         BIGINT id PK
         VARCHAR(100) nome
         VARCHAR(20) telefone
+        TINYINT(1) ativo
         VARCHAR(150) logradouro
         VARCHAR(10) numero
         VARCHAR(100) complemento
@@ -738,6 +741,7 @@ erDiagram
         VARCHAR(50) login
         VARCHAR(255) senha
         VARCHAR(20) perfil
+        TINYINT(1) ativo
     }
 
     CLIENTE ||--o{ PEDIDO : "realiza"

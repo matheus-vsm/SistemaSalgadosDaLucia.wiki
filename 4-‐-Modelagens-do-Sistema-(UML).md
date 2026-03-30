@@ -665,7 +665,8 @@ CREATE TABLE usuarios (
     nome VARCHAR(100) NOT NULL,
     login VARCHAR(50) NOT NULL UNIQUE,
     senha VARCHAR(255) NOT NULL,
-    perfil VARCHAR(20) NOT NULL
+    perfil VARCHAR(20) NOT NULL,
+    ativo BOOLEAN NOT NULL DEFAULT TRUE
 );
 ```
 
@@ -675,6 +676,7 @@ CREATE TABLE clientes (
     id BIGINT AUTO_INCREMENT PRIMARY KEY,
     nome VARCHAR(100) NOT NULL,
     telefone VARCHAR(20) NOT NULL,
+    ativo BOOLEAN NOT NULL DEFAULT TRUE,
     logradouro VARCHAR(150),
     numero VARCHAR(10),
     complemento VARCHAR(100),

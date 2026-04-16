@@ -21,7 +21,7 @@
 | HTML | Estrutura das páginas |
 | CSS | Estilização das páginas |
 | JavaScript | Linguagem de programação do frontend |
-| React | Framework para construção da interface |
+| Angular | Framework para construção da interface |
 
 ## Ferramentas
 | Tecnologia | Descrição |
@@ -35,7 +35,7 @@
 
 ## Arquitetura
 
-O projeto segue a **Arquitetura em Camadas**, padrão amplamente utilizado no mercado para APIs REST com Spring Boot:
+O projeto segue a **Arquitetura de Pacotes por Funcionalidade (Package by Feature)**, padrão amplamente utilizado no mercado para APIs REST com Spring Boot:
 
 | Camada | Responsabilidade |
 |--------|-----------------|
@@ -54,7 +54,7 @@ O frontend React consome a API REST do backend via requisições HTTP (JSON).
 | Componente | Plataforma | Status |
 |------------|------------|--------|
 | Backend (Spring Boot) | Railway | Em avaliação |
-| Frontend (React) | Railway | Em avaliação |
+| Frontend (Angular) | Railway | Em avaliação |
 | Banco de Dados (MySQL) | Railway | Em avaliação |
 | Containerização | Docker | Em avaliação |
 

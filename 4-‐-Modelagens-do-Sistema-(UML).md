@@ -110,10 +110,11 @@
     3 - O Ator seleciona o cliente vinculado ao pedido
     4 - O Ator seleciona os produtos e suas respectivas quantidades
     5 - O Ator preenche a data de entrega/retirada e a forma de entrega (entrega ou retirada)
-    6 - O Ator seleciona a forma de pagamento (débito, crédito, pix, dinheiro ou transferência)
-    7 - O Ator confirma o registro
-    8 - O sistema valida os dados, salva o pedido com status pendente e atualiza o estoque
-    9 - O sistema exibe mensagem de sucesso
+    6 - Caso a forma de entrega seja entrega, o Ator informa o valor do frete
+    7 - O Ator seleciona a forma de pagamento (débito, crédito, pix, dinheiro ou transferência)
+    8 - O Ator confirma o registro
+    9 - O sistema valida os dados, salva o pedido com status pendente e atualiza o estoque
+    10 - O sistema exibe mensagem de sucesso
 
 #### Fluxo Alternativo 1 - Passo 3
     1 - O Ator não encontra o cliente na lista
@@ -452,6 +453,7 @@ classDiagram
         -FormaPagamento formaPagamento
         -BigDecimal valorTotal
         -Usuario usuario
+        -BigDecimal frete
         +gerarData() void
         +resolverEnderecoEntrega() void
         +calcularValorTotal() void
@@ -621,6 +623,7 @@ erDiagram
         ENUM tipo_entrega
         ENUM forma_pagamento
         DECIMAL valor_total
+        DECIMAL frete
     }
 
     COMPRA {
@@ -729,6 +732,7 @@ CREATE TABLE pedidos (
     tipo_entrega VARCHAR(20) NOT NULL,
     forma_pagamento VARCHAR(20) NOT NULL,
     valor_total DECIMAL(10,2) NOT NULL,
+    frete DECIMAL(10,2),
     CONSTRAINT fk_pedido_cliente FOREIGN KEY (cliente_id) REFERENCES clientes(id),
     CONSTRAINT fk_pedido_usuario FOREIGN KEY (usuario_id) REFERENCES usuarios(id)
 );

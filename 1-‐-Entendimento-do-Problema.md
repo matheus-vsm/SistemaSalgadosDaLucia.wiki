@@ -1,3 +1,5 @@
+> Revisão de 04/11/2026, baseada no código [d839002](https://github.com/matheus-vsm/SistemaSalgadosDaLucia/commit/d83900216befc41039b6525fe7bcd46f623bec1d). Status descrevem o código revisado; itens futuros continuam previstos.
+
 Todo negócio necessita de um gerenciamento para conseguir entender o que está acontecendo, como por exemplo com relação aos gastos e faturamento que estão sendo gerados. E é justamente isso que estão precisando, de um sistema que ajude na administração desses fatores.
 
 Alguns Problemas que foram identificados:
@@ -7,4 +9,15 @@ Alguns Problemas que foram identificados:
 - Conflitos de agendamento das entregas;
 - Gerenciamento de estoque de produtos prontos.
 
-Os únicos usuários que utilizaram o sistema são os proprietários da loja.
+O público principal são os proprietários da loja, com acesso também para funcionários autorizados, conforme os perfis ADMIN e FUNCIONARIO.
+
+## Atendimento atual ao problema
+
+O sistema já centraliza os cadastros, o registro e consulta de pedidos e compras, o agendamento informado de entregas e ajustes manuais do estoque de salgados. Registrar datas não equivale a detectar conflitos de agenda: não foi encontrado bloqueio automático de horários conflitantes.
+
+Relatórios gerenciais de produto mais vendido, CMV e faturamento, exportações e movimentação automática do estoque continuam previstos. Compras registram itens de insumos por nome; não existe um catálogo nem saldo de estoque de ingredientes.
+
+Veja [requisitos com status](https://github.com/matheus-vsm/SistemaSalgadosDaLucia/wiki/2-%E2%80%90-Requisitos) e [regras atuais e pendências](https://github.com/matheus-vsm/SistemaSalgadosDaLucia/wiki/3-%E2%80%90-Regras-de-Neg%C3%B3cio).
+
+
+**Evidências:** [app.js](https://github.com/matheus-vsm/SistemaSalgadosDaLucia/blob/d83900216befc41039b6525fe7bcd46f623bec1d/frontend/app.js), [CompraService.java](https://github.com/matheus-vsm/SistemaSalgadosDaLucia/blob/d83900216befc41039b6525fe7bcd46f623bec1d/backend/src/main/java/br/com/salgadosdalucia/api/compra/CompraService.java), [PedidoService.java](https://github.com/matheus-vsm/SistemaSalgadosDaLucia/blob/d83900216befc41039b6525fe7bcd46f623bec1d/backend/src/main/java/br/com/salgadosdalucia/api/pedido/PedidoService.java).

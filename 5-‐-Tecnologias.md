@@ -1,61 +1,56 @@
+> Revisão de 04/11/2026, baseada no código [d839002](https://github.com/matheus-vsm/SistemaSalgadosDaLucia/commit/d83900216befc41039b6525fe7bcd46f623bec1d). Status descrevem o código revisado; itens futuros continuam previstos.
+
 ## Backend
-| Tecnologia | Descrição |
-|------------|-----------|
-| Java | Linguagem de programação |
-| Spring Boot | Framework principal do backend |
-| Spring Data JPA | Persistência e acesso ao banco de dados |
-| Spring Security | Autenticação e controle de acesso |
-| Spring Validation | Validação de dados |
-| Flyway | Versionamento e migração do banco de dados |
-| Lombok | Redução de código boilerplate |
-| Swagger/OpenAPI | Documentação da API REST |
+
+| Tecnologia | Uso atual |
+|---|---|
+| Java 21 | Linguagem e nível de compilação |
+| Spring Boot 3.5.15 | Aplicação, Web MVC e DevTools |
+| Spring Data JPA / Hibernate | Persistência e repositórios |
+| Spring Security / BCrypt | Autenticação, autorização por método e hash de senhas |
+| Auth0 java-jwt 4.5.2 | Tokens JWT |
+| Bean Validation / Lombok | Validação de DTOs e geração de código Java |
+| Flyway | Migrações MySQL V1–V14 |
+| Springdoc OpenAPI 2.8.17 | Especificação e Swagger UI |
 
 ## Banco de Dados
-| Tecnologia | Descrição |
-|------------|-----------|
-| MySQL | Banco de dados relacional |
+
+MySQL no perfil padrão; H2 em memória no perfil fora, com Hibernate create-drop e Flyway desabilitado. O perfil test tem configuração H2, mas os testes de serviço atuais usam mocks e não comprovam compatibilidade de migrações ou consultas reais.
 
 ## Frontend
-| Tecnologia | Descrição |
-|------------|-----------|
-| HTML | Estrutura das páginas |
-| CSS | Estilização das páginas |
-| JavaScript | Linguagem de programação do frontend |
-| Angular | Framework para construção da interface |
+
+HTML5, CSS3 e JavaScript puro. Fetch API para JSON e templates; localStorage para tokens; ViaCEP para consulta de endereço. Não há dependência de Angular/React nem build npm no projeto atual. As referências antigas a esses frameworks não representam a implementação; eventual adoção futura depende de decisão posterior.
 
 ## Ferramentas
-| Tecnologia | Descrição |
-|------------|-----------|
-| Maven | Gerenciamento de dependências |
-| Git/GitHub | Versionamento de código |
-| Jira | Gerenciamento do projeto |
-| IntelliJ IDEA | IDE principal para desenvolvimento backend |
-| Cursor | IDE auxiliar com suporte a IA |
-| Docker | Em avaliação para disponibilização do sistema |
+
+Maven Wrapper com Maven 3.9.12; Git/GitHub para versionamento; Jira como referência do planejamento. IntelliJ IDEA e Cursor são ferramentas citadas no histórico do projeto, não requisitos de execução. Spring Boot Test, JUnit Jupiter, Mockito e Spring Security Test estão nas dependências de teste; a suíte atual cobre serviços com mocks.
 
 ## Arquitetura
 
-O projeto segue a **Arquitetura de Pacotes por Funcionalidade (Package by Feature)**, padrão amplamente utilizado no mercado para APIs REST com Spring Boot:
+Backend organizado por funcionalidade (cliente, salgado, estoque, pedido, compra, usuario, perfil, autenticacao, enums), com controllers, services, repositories, entidades, DTOs e mappers. Há infraestrutura compartilhada de segurança, endereços, exceções e configuração.
 
-| Camada | Responsabilidade |
-|--------|-----------------|
-| Controller | Recebe as requisições HTTP e devolve as respostas |
-| Service | Contém as regras de negócio da aplicação |
-| Repository | Responsável pelo acesso ao banco de dados via JPA |
-| Model | Entidades que representam as tabelas do banco de dados |
+```mermaid
+flowchart LR
+    Browser[HTML CSS JavaScript] -->|JSON e Bearer JWT| API[Controllers e Spring Security]
+    API --> Services[Services e regras]
+    Services --> Repo[Spring Data JPA]
+    Repo --> MySQL[(MySQL)]
+    Flyway[Flyway V1 a V14] --> MySQL
+    Browser --> ViaCEP[ViaCEP]
+```
 
-O frontend React consome a API REST do backend via requisições HTTP (JSON).
-```
-[React] → HTTP/REST → [Controller] → [Service] → [Repository] → [MySQL]
-```
+O menu carrega HTML/CSS/JS dos módulos sem recarregar toda a página. Scripts carregados são reutilizados e o evento pagina:carregada inicializa cada módulo. Cards e modais usam templates; o modal compartilhado fecha pelo botão, fundo ou Esc. Há prévias de valores em formato brasileiro e ajustes de CSS para telas menores, sem homologação completa de acessibilidade/responsividade nesta revisão.
 
 ## Estratégia de Deploy
 
-| Componente | Plataforma | Status |
-|------------|------------|--------|
-| Backend (Spring Boot) | Railway | Em avaliação |
-| Frontend (Angular) | Railway | Em avaliação |
-| Banco de Dados (MySQL) | Railway | Em avaliação |
+| Componente | Proposta existente | Status |
+|---|---|---|
+| Backend Spring Boot | Railway | Em avaliação |
+| Frontend estático | Railway | Em avaliação |
+| MySQL | Railway | Em avaliação |
 | Containerização | Docker | Em avaliação |
 
-> A estratégia de deploy será definida ao final do desenvolvimento, priorizando simplicidade e baixo custo para a fase inicial.
+Nenhum deploy, container ou pipeline de publicação foi comprovado pelos arquivos do repositório. As propostas são preservadas e devem priorizar simplicidade e baixo custo; não representam infraestrutura já disponível.
+
+
+**Evidências:** [pom.xml](https://github.com/matheus-vsm/SistemaSalgadosDaLucia/blob/d83900216befc41039b6525fe7bcd46f623bec1d/backend/pom.xml), [maven-wrapper.properties](https://github.com/matheus-vsm/SistemaSalgadosDaLucia/blob/d83900216befc41039b6525fe7bcd46f623bec1d/backend/.mvn/wrapper/maven-wrapper.properties), [app.js](https://github.com/matheus-vsm/SistemaSalgadosDaLucia/blob/d83900216befc41039b6525fe7bcd46f623bec1d/frontend/app.js), [api.js](https://github.com/matheus-vsm/SistemaSalgadosDaLucia/blob/d83900216befc41039b6525fe7bcd46f623bec1d/frontend/js/api.js), [application-fora.yaml](https://github.com/matheus-vsm/SistemaSalgadosDaLucia/blob/d83900216befc41039b6525fe7bcd46f623bec1d/backend/src/main/resources/application-fora.yaml).

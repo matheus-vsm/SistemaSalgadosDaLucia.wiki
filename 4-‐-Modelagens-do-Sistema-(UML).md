@@ -1,10 +1,38 @@
+> Revisão de 04/11/2026, baseada no código [d839002](https://github.com/matheus-vsm/SistemaSalgadosDaLucia/commit/d83900216befc41039b6525fe7bcd46f623bec1d). Status descrevem o código revisado; itens futuros continuam previstos.
+
 # Diagrama de Casos de Uso
 
-<img width="1680" height="1000" alt="Salgados da Lúcia" src="https://github.com/user-attachments/assets/0518b3fb-83e3-44de-b748-db9e2b0184a6" />
+Mermaid usa flowchart para representar atores e capacidades (visão de casos de uso, sem pretender notação UML estrita).
+
+```mermaid
+flowchart LR
+    F[FUNCIONARIO] --> C[Clientes]
+    F --> P[Pedidos]
+    F --> B[Compras]
+    F --> E[Estoque manual]
+    F --> Q[Consultar salgados e usuarios]
+    F --> S[Alterar propria senha]
+    A[ADMIN] --> F
+    A --> G[Gerenciar salgados]
+    A --> U[Cadastrar e desativar usuarios]
+    A -. Planejado .-> R[Relatorios e exportacoes]
+    A -. Planejado .-> V[Alterar perfis existentes]
+```
 
 ## Especificação dos Casos de Uso
 
+**Implementado:** capacidade presente no código. **Parcial:** parte entregue, com pendências descritas. **Planejado:** intenção preservada, sem implementação encontrada. Isso não substitui homologação em produção.
+
 ### CSU001 - Cadastrar Cliente
+
+**Status: Parcial.**
+
+**Fluxo atual:** ADMIN ou FUNCIONARIO autenticado. Informar nome, telefone e endereço; consulta ViaCEP auxilia. Confirmar para validar/salvar e atualizar a lista. Dados obrigatórios inválidos são rejeitados. E-mail e rejeição de telefone duplicado do fluxo original ainda não existem.
+
+<details>
+<summary>Especificação original preservada: referência de intenção, não descrição integral da versão atual</summary>
+
+O fluxo atual acima e as regras de negócio prevalecem para uso da versão revisada. Diferenças ainda não entregues continuam planejadas.
 
 | Identificação | CSU001 - Cadastrar Cliente |
 |-------------|-------------|
@@ -32,9 +60,18 @@
     2 - O sistema exibe mensagem informando que o cliente já está cadastrado
     3 - O Ator cancela ou corrige o telefone e retorna ao passo 4 do fluxo principal
 
-***
+</details>
 
 ### CSU002 - Cadastrar Produto
+
+**Status: Parcial.**
+
+**Fluxo atual:** ADMIN autenticado. Informar nome, descrição, categoria e os dois preços por cento. Confirmar cria salgado ativo e estoque zero. O estoque é ajustado depois em modal. A imagem selecionada é só prévia. Nome único é restrição do banco, sem mensagem específica garantida.
+
+<details>
+<summary>Especificação original preservada: referência de intenção, não descrição integral da versão atual</summary>
+
+O fluxo atual acima e as regras de negócio prevalecem para uso da versão revisada. Diferenças ainda não entregues continuam planejadas.
 
 | Identificação | CSU002 - Cadastrar Produto |
 |-------------|-------------|
@@ -62,9 +99,18 @@
     2 - O sistema exibe mensagem informando que o produto já está cadastrado
     3 - O Ator cancela ou corrige o nome e retorna ao passo 4 do fluxo principal
 
-***
+</details>
 
 ### CSU003 - Registrar Compras
+
+**Status: Implementado.**
+
+**Fluxo atual:** ADMIN ou FUNCIONARIO. Adicionar itens de insumo com nome, quantidade e valor unitário; informar data e observação, conferir prévia e confirmar. API valida itens, recalcula e salva; data ausente recebe a data atual. Nenhuma movimentação automática de estoque.
+
+<details>
+<summary>Especificação original preservada: referência de intenção, não descrição integral da versão atual</summary>
+
+O fluxo atual acima e as regras de negócio prevalecem para uso da versão revisada. Diferenças ainda não entregues continuam planejadas.
 
 | Identificação | CSU003 - Registrar Compras |
 |-------------|-------------|
@@ -92,9 +138,18 @@
     2 - O sistema descarta os dados preenchidos
     3 - O sistema retorna para a tela anterior sem salvar nenhuma informação
 
-***
+</details>
 
 ### CSU004 - Registrar Pedidos
+
+**Status: Parcial.**
+
+**Fluxo atual:** ADMIN ou FUNCIONARIO. Selecionar cliente e salgados ativos, quantidades, tipo de preço, data/hora futura, entrega/retirada, frete e pagamento. API valida entidades ativas, calcula e salva EM_ANDAMENTO. Usa endereço do cliente na criação, mesmo se outro for enviado. Falta validar disponibilidade, baixar estoque e cadastrar cliente dentro desse fluxo.
+
+<details>
+<summary>Especificação original preservada: referência de intenção, não descrição integral da versão atual</summary>
+
+O fluxo atual acima e as regras de negócio prevalecem para uso da versão revisada. Diferenças ainda não entregues continuam planejadas.
 
 | Identificação | CSU004 - Registrar Pedidos |
 |-------------|-------------|
@@ -131,9 +186,18 @@
     2 - O sistema descarta os dados preenchidos
     3 - O sistema retorna para a tela anterior sem salvar nenhuma informação
 
-***
+</details>
 
 ### CSU005 - Cadastrar Usuários
+
+**Status: Parcial.**
+
+**Fluxo atual:** ADMIN autenticado. Informar nome, username, senha e perfil ADMIN/FUNCIONARIO. API codifica senha com BCrypt e associa o perfil. Os fluxos originais de e-mail e duplicidade amigável por e-mail permanecem futuros; o banco tem unicidade do username.
+
+<details>
+<summary>Especificação original preservada: referência de intenção, não descrição integral da versão atual</summary>
+
+O fluxo atual acima e as regras de negócio prevalecem para uso da versão revisada. Diferenças ainda não entregues continuam planejadas.
 
 | Identificação | CSU005 - Cadastrar Usuários |
 |-------------|-------------|
@@ -166,9 +230,18 @@
     2 - O sistema descarta os dados preenchidos
     3 - O sistema retorna para a tela anterior sem salvar nenhuma informação
 
-***
+</details>
 
 ### CSU006 - Fazer Login e Logout
+
+**Status: Parcial.**
+
+**Fluxo atual:** Informar username e senha. Login válido retorna os dois tokens, gravados no localStorage, e abre Início. Credenciais inválidas são recusadas. Não há botão de logout, renovação automática ou restauração do painel ao recarregar. 401 limpa tokens sem garantir redirecionamento; veja API e segurança.
+
+<details>
+<summary>Especificação original preservada: referência de intenção, não descrição integral da versão atual</summary>
+
+O fluxo atual acima e as regras de negócio prevalecem para uso da versão revisada. Diferenças ainda não entregues continuam planejadas.
 
 | Identificação | CSU006 - Fazer Login e Logout |
 |-------------|-------------|
@@ -201,9 +274,18 @@
     2 - O sistema exibe mensagem de erro indicando o campo obrigatório
     3 - O Ator preenche os dados e retorna ao passo 4 do fluxo principal
 
-***
+</details>
 
 ### CSU007 - Visualizar Histórico de Pedidos
+
+**Status: Parcial.**
+
+**Fluxo atual:** ADMIN ou FUNCIONARIO. Abrir Pedidos: a tela lista EM_ANDAMENTO inicialmente; escolher status, data única ou intervalo de entrega, paginar e abrir detalhes. Ausência de resultados apresenta mensagem. Filtro por cliente existe na API, ainda não na tela; não há opção visual para todos os status juntos.
+
+<details>
+<summary>Especificação original preservada: referência de intenção, não descrição integral da versão atual</summary>
+
+O fluxo atual acima e as regras de negócio prevalecem para uso da versão revisada. Diferenças ainda não entregues continuam planejadas.
 
 | Identificação | CSU007 - Visualizar Histórico de Pedidos |
 |-------------|-------------|
@@ -228,9 +310,18 @@
     2 - O sistema exibe mensagem informando que nenhum pedido foi encontrado
     3 - O Ator ajusta os filtros e retorna ao passo 4 do fluxo principal
 
-***
+</details>
 
 ### CSU008 - Visualizar Histórico de Compras
+
+**Status: Implementado.**
+
+**Fluxo atual:** ADMIN ou FUNCIONARIO. Abrir Compras, paginar, filtrar por data única/período e abrir detalhes com itens. Sem filtro de data, lista compras paginadas. Nome do item e observação são filtros adicionais só na API.
+
+<details>
+<summary>Especificação original preservada: referência de intenção, não descrição integral da versão atual</summary>
+
+O fluxo atual acima e as regras de negócio prevalecem para uso da versão revisada. Diferenças ainda não entregues continuam planejadas.
 
 | Identificação | CSU008 - Visualizar Histórico de Compras |
 |-------------|-------------|
@@ -255,9 +346,18 @@
     2 - O sistema exibe mensagem informando que nenhuma compra foi encontrada
     3 - O Ator ajusta os filtros e retorna ao passo 4 do fluxo principal
 
-***
+</details>
 
 ### CSU009 - Controlar Estoque
+
+**Status: Parcial.**
+
+**Fluxo atual:** ADMIN ou FUNCIONARIO. Na tela Salgados, conferir saldo, abrir ajuste, informar inteiro positivo para entrada ou negativo para saída e confirmar. API soma a variação e impede saldo negativo; a tela recusa zero, mas a API o aceita. Automação por pedidos ainda planejada.
+
+<details>
+<summary>Especificação original preservada: referência de intenção, não descrição integral da versão atual</summary>
+
+O fluxo atual acima e as regras de negócio prevalecem para uso da versão revisada. Diferenças ainda não entregues continuam planejadas.
 
 | Identificação | CSU009 - Controlar Estoque |
 |-------------|-------------|
@@ -291,9 +391,18 @@
     2 - O sistema descarta os dados preenchidos
     3 - O sistema retorna para a tela anterior sem salvar nenhuma informação
 
-***
+</details>
 
 ### CSU010 - Visualizar/Gerar Relatórios
+
+**Status: Planejado.**
+
+**Fluxo atual:** Não existe tela ou endpoint de relatórios. Preservar o fluxo original de seleção, período, resultado vazio e exportação, incluindo CMV além de produto mais vendido e faturamento.
+
+<details>
+<summary>Especificação original preservada: referência de intenção, não descrição integral da versão atual</summary>
+
+O fluxo atual acima e as regras de negócio prevalecem para uso da versão revisada. Diferenças ainda não entregues continuam planejadas.
 
 | Identificação | CSU010 - Visualizar/Gerar Relatórios |
 |-------------|-------------|
@@ -325,9 +434,18 @@
     2 - O sistema exibe mensagem informando que não há dados para o período selecionado
     3 - O Ator ajusta os filtros e retorna ao passo 5 do fluxo principal
 
-***
+</details>
 
 ### CSU011 - Controlar Pedidos
+
+**Status: Parcial.**
+
+**Fluxo atual:** ADMIN ou FUNCIONARIO. Localizar pedido, abrir modal de status, escolher outro valor e confirmar. API salva e rejeita repetir o mesmo valor; aceita reversões hoje. Edição de dados é outro fluxo, restrito a EM_ANDAMENTO. Bloqueio de reversão original continua futuro.
+
+<details>
+<summary>Especificação original preservada: referência de intenção, não descrição integral da versão atual</summary>
+
+O fluxo atual acima e as regras de negócio prevalecem para uso da versão revisada. Diferenças ainda não entregues continuam planejadas.
 
 | Identificação | CSU011 - Controlar Pedidos |
 |-------------|-------------|
@@ -361,9 +479,18 @@
     2 - O sistema descarta a alteração
     3 - O sistema retorna para a tela anterior sem salvar nenhuma informação
 
-***
+</details>
 
 ### CSU012 - Controlar Perfis de Acesso de Usuários
+
+**Status: Parcial.**
+
+**Fluxo atual:** ADMIN escolhe perfil ao cadastrar usuário e o backend aplica as permissões; usuários podem ser consultados. Não há edição posterior de perfil, filtro por e-mail ou proteção do último ADMIN. O fluxo original de gerenciamento posterior permanece planejado.
+
+<details>
+<summary>Especificação original preservada: referência de intenção, não descrição integral da versão atual</summary>
+
+O fluxo atual acima e as regras de negócio prevalecem para uso da versão revisada. Diferenças ainda não entregues continuam planejadas.
 
 | Identificação | CSU012 - Controlar Perfis de Acesso de Usuários |
 |-------------|-------------|
@@ -398,174 +525,209 @@
     2 - O sistema descarta a alteração
     3 - O sistema retorna para a tela anterior sem salvar nenhuma informação
 
-***
+</details>
+
+### CSU013 - Editar Cliente e Alterar Situação
+
+**Status: Implementado.** ADMIN/FUNCIONARIO consulta detalhes ou abre edição, altera cadastro e confirma PUT; em modal de situação confirma ativar/inativar. Repetir situação é rejeitado. RF017.
+
+Cancelar antes da confirmação não envia a alteração. Falhas de requisição são informadas pela interface ou resposta HTTP.
+
+### CSU014 - Editar Salgado e Alterar Situação
+
+**Status: Implementado.** ADMIN consulta/edita nome, descrição, categoria e preços; confirma ativação/inativação por modal. Estoque usa CSU009 e imagem segue parcial em RF023. RF018.
+
+Cancelar antes da confirmação não envia a alteração. Falhas de requisição são informadas pela interface ou resposta HTTP.
+
+### CSU015 - Editar Pedido
+
+**Status: Parcial.** Abrir edição de pedido EM_ANDAMENTO, alterar dados/itens e salvar ou cancelar. API substitui itens e recalcula; frete anterior é mantido mesmo com novo valor enviado. Durante edição a navegação/histórico ficam inertes. RF019.
+
+Cancelar antes da confirmação não envia a alteração. Falhas de requisição são informadas pela interface ou resposta HTTP.
+
+### CSU016 - Editar Compra
+
+**Status: Implementado.** Abrir edição, modificar data, observação e itens, conferir total e salvar ou cancelar. API substitui itens e recalcula; navegação/histórico ficam inertes durante edição. RF020.
+
+Cancelar antes da confirmação não envia a alteração. Falhas de requisição são informadas pela interface ou resposta HTTP.
+
+### CSU017 - Consultar e Desativar Usuários
+
+**Status: Parcial.** Consultar usuários por nome/situação e paginar. ADMIN confirma desativação por modal; não há reativação, proteção do último ADMIN ou bloqueio efetivo de login por ativo=false. RF021.
+
+Cancelar antes da confirmação não envia a alteração. Falhas de requisição são informadas pela interface ou resposta HTTP.
+
+### CSU018 - Alterar Minha Senha
+
+**Status: Implementado.** No card do usuário logado, abrir modal, informar senha atual, nova senha e confirmação. API aplica ao principal autenticado; recusa senha atual incorreta ou confirmação divergente. RF022.
+
+Cancelar antes da confirmação não envia a alteração. Falhas de requisição são informadas pela interface ou resposta HTTP.
+
+### CSU019 - Renovar Tokens
+
+**Status: Parcial.** Cliente da API envia refreshToken ao endpoint público e recebe novo par de tokens. Front não chama esse fluxo automaticamente. RF024.
+
+Cancelar antes da confirmação não envia a alteração. Falhas de requisição são informadas pela interface ou resposta HTTP.
 
 # Diagrama de Classes
 
+Modelo atual de entidades; cálculos ficam nos serviços. Endereco é embutido em Cliente e Pedido; Estoque referencia Salgado, sem atributo de estoque na entidade Salgado. A resposta HTTP agrega esse saldo.
+
 ```mermaid
 classDiagram
-
     class Cliente {
-        -Long id
-        -String nome
-        -String telefone
-        -Endereco endereco
+        Long id
+        String nome
+        String telefone
+        boolean ativo
+        Endereco endereco
     }
-
     class Endereco {
-        -String logradouro
-        -String numero
-        -String complemento
-        -String bairro
-        -String cep
-        -String cidade
-        -String uf
+        String logradouro
+        String numero
+        String complemento
+        String bairro
+        String cep
+        String cidade
+        String uf
     }
-
     class Salgado {
-        -Long id
-        -String nome
-        -String descricao
-        -BigDecimal precoCentoCongelado
-        -BigDecimal precoCentoProcessado
-        -Categoria categoria
-        -StatusSalgado status
-        +verificarDisponibilidade() boolean
+        Long id
+        String nome
+        String descricao
+        Categoria categoria
+        BigDecimal precoCentoCongelado
+        BigDecimal precoCentoProcessado
+        boolean ativo
     }
-
-    class ItemPedido {
-        -Long id
-        -Integer quantidade
-        -BigDecimal precoUnitario
-        -BigDecimal subTotal
-        -TipoPreco tipoPreco
-        +calcularPrecos() void
-    }
-
-    class Pedido {
-        -Long id
-        -LocalDate dataPedido
-        -LocalDateTime dataEntrega
-        -String enderecoEntrega
-        -Endereco endereco
-        -StatusPedido status
-        -TipoEntrega tipoEntrega
-        -FormaPagamento formaPagamento
-        -BigDecimal valorTotal
-        -Usuario usuario
-        -BigDecimal frete
-        +gerarData() void
-        +resolverEnderecoEntrega() void
-        +calcularValorTotal() void
-    }
-
-    class Compra {
-        -Long id
-        -LocalDate dataCompra
-        -BigDecimal valorTotal
-        -String observacao
-        +calcularValorTotal() void
-    }
-
-    class ItemCompra {
-        -Long id
-        -String nome
-        -Integer quantidade
-        -BigDecimal valorUnitario
-        -BigDecimal subTotal
-        +calcularSubTotal() void
-    }
-
     class Estoque {
-        -Long id
-        -Integer quantidade
-        +atualizarEstoque(quantidade: Integer) void
-        +verificarEstoque() boolean
+        Long id
+        Integer quantidade
     }
-
+    class Pedido {
+        Long id
+        LocalDate dataPedido
+        LocalDateTime dataEntrega
+        StatusPedido status
+        TipoEntrega tipoEntrega
+        FormaPagamento formaPagamento
+        BigDecimal frete
+        BigDecimal valorTotal
+    }
+    class ItemPedido {
+        Long id
+        Integer quantidade
+        TipoPreco tipoPreco
+        BigDecimal precoUnitario
+        BigDecimal subTotal
+    }
+    class Compra {
+        Long id
+        LocalDate dataCompra
+        String observacao
+        BigDecimal valorTotal
+    }
+    class ItemCompra {
+        Long id
+        String nome
+        Integer quantidade
+        BigDecimal valorUnitario
+        BigDecimal subTotal
+    }
     class Usuario {
-        -Long id
-        -String nome
-        -String login
-        -String senha
-        -PerfilUsuario perfil
+        Long id
+        String nome
+        String username
+        String senha
+        boolean ativo
     }
-
-    class Categoria {
-        <<enumeration>>
-        FRITO
-        ASSADO
+    class Perfil {
+        Long id
+        PerfilUsuarioNome nome
     }
-
-    class StatusPedido {
-        <<enumeration>>
-        EM_ANDAMENTO
-        CONCLUIDO
-        CANCELADO
-    }
-
-    class StatusSalgado {
-        <<enumeration>>
-        DISPONIVEL
-        INDISPONIVEL
-    }
-
-    class TipoPreco {
-        <<enumeration>>
-        CONGELADO
-        PROCESSADO
-    }
-
-    class TipoEntrega {
-        <<enumeration>>
-        ENTREGA
-        RETIRADA
-    }
-
-    class PerfilUsuario {
-        <<enumeration>>
-        ADMIN
-        FUNCIONARIO
-    }
-
-    class FormaPagamento {
-        <<enumeration>>
-        DEBITO
-        CREDITO
-        PIX
-        DINHEIRO
-        TRANSFERENCIA
-    }
-
-    Cliente "1" --> "0..*" Pedido
+    Cliente "1" --> "0..*" Pedido : cliente
+    Usuario "1" --> "0..*" Pedido : responsavel
+    Pedido "1" *-- "1..*" ItemPedido : itens
+    Salgado "1" <-- "0..*" ItemPedido : salgado
+    Salgado "1" <-- "1" Estoque : salgado
+    Compra "1" *-- "1..*" ItemCompra : itens
+    Usuario "0..*" -- "0..*" Perfil : usuarios_perfis
     Cliente *-- Endereco
-    Pedido "1" --> "1..*" ItemPedido
-    Pedido *-- Endereco
-    ItemPedido "0..*" --> "1" Salgado
-    Salgado "1" --> "1" Estoque
-    Compra "1" --> "1..*" ItemCompra
-    Usuario "1" --> "0..*" Pedido
-
-    Salgado --> Categoria
-    Salgado --> StatusSalgado
-    ItemPedido --> TipoPreco
-    Pedido --> StatusPedido
-    Pedido --> TipoEntrega
-    Pedido --> FormaPagamento
-    Usuario --> PerfilUsuario
+    Pedido *-- Endereco : enderecoEntrega
 ```
+
+Enums atuais: Categoria FRITO/ASSADO; TipoPreco CONGELADO/PROCESSADO; StatusPedido EM_ANDAMENTO/CONCLUIDO/CANCELADO; TipoEntrega ENTREGA/RETIRADA; FormaPagamento DEBITO/CREDITO/PIX/DINHEIRO/TRANSFERENCIA; PerfilUsuarioNome ADMIN/FUNCIONARIO. StatusSalgado não existe: usa-se ativo booleano.
 
 # Diagramas de Sequência
 
--
+## Registro atual de pedido
+
+```mermaid
+sequenceDiagram
+    actor Operador
+    participant Front as Interface
+    participant API as Controller e Security
+    participant Service as PedidoService
+    participant DB as Repositories e MySQL
+    Operador->>Front: Preencher pedido e confirmar
+    Front->>API: POST /pedidos com Bearer e JSON
+    API->>API: Autenticar, autorizar e validar DTO
+    API->>Service: registrar(request)
+    Service->>DB: Buscar cliente, usuario e salgados
+    DB-->>Service: Entidades
+    Service->>Service: Validar ativos, calcular valores e endereco
+    Note over Service,DB: Nao consulta nem altera estoque
+    Service->>DB: Salvar pedido e itens em transacao
+    DB-->>Service: Pedido persistido
+    Service-->>API: CriacaoPedidoResponse
+    API-->>Front: 201 Created
+    Front-->>Operador: Confirmacao e historico atualizado
+```
+
+## Ajuste atual de estoque
+
+```mermaid
+sequenceDiagram
+    actor Operador
+    participant Front as Interface
+    participant API as EstoqueController
+    participant Service as EstoqueService
+    participant DB as EstoqueRepository
+    Operador->>Front: Informar variacao inteira diferente de zero
+    Front->>API: PATCH /estoque/salgadoId
+    API->>Service: atualizarQuantidade(id, request)
+    Service->>DB: Buscar estoque por salgadoId
+    DB-->>Service: Saldo atual
+    alt Saldo resultante negativo
+        Service-->>API: BusinessException
+        API-->>Front: 400 via handler
+    else Saldo permitido
+        Service->>DB: Persistir saldo somado na transacao
+        API-->>Front: 204 No Content
+    end
+```
+
+## Evoluções planejadas
+
+Os fluxos originais preservados acima documentam automação de estoque, relatórios/exportações, logout e gerenciamento posterior de perfis. Eles não participam das sequências atuais.
 
 # Modelos de Banco de Dados
 
 ## Diagrama Entidade-Relacionamento (DER)
 
+Esquema MySQL resultante das migrações V1–V14; enums persistidos como VARCHAR. Endereços são colunas embutidas, não tabelas. O detalhe de tipos, limites e restrições está nos scripts abaixo.
+
 ```mermaid
 erDiagram
-    CLIENTE {
+    clientes ||--o{ pedidos : realiza
+    usuarios ||--o{ pedidos : registra
+    pedidos ||--o{ itens_pedido : contem
+    salgados ||--o{ itens_pedido : compoe
+    salgados ||--o| estoque : possui
+    compras ||--o{ itens_compra : contem
+    usuarios ||--o{ usuarios_perfis : associa
+    perfis ||--o{ usuarios_perfis : concede
+    clientes {
         BIGINT id PK
         VARCHAR nome
         VARCHAR telefone
@@ -578,40 +740,26 @@ erDiagram
         VARCHAR cidade
         CHAR uf
     }
-
-    SALGADO {
+    salgados {
         BIGINT id PK
-        VARCHAR nome
+        VARCHAR nome UK
         VARCHAR descricao
         DECIMAL preco_cento_congelado
         DECIMAL preco_cento_processado
-        ENUM categoria
+        VARCHAR categoria
         BOOLEAN ativo
     }
-
-    ESTOQUE {
+    estoque {
         BIGINT id PK
-        BIGINT salgado_id FK
+        BIGINT salgado_id FK, UK
         INT quantidade
     }
-
-    ITEM_PEDIDO {
-        BIGINT id PK
-        BIGINT pedido_id FK
-        BIGINT salgado_id FK
-        INT quantidade
-        DECIMAL preco_unitario
-        DECIMAL sub_total
-        ENUM tipo_preco
-    }
-
-    PEDIDO {
+    pedidos {
         BIGINT id PK
         BIGINT cliente_id FK
         BIGINT usuario_id FK
         DATE data_pedido
         DATETIME data_entrega
-        VARCHAR endereco_entrega
         VARCHAR logradouro
         VARCHAR numero
         VARCHAR complemento
@@ -619,21 +767,28 @@ erDiagram
         VARCHAR cep
         VARCHAR cidade
         CHAR uf
-        ENUM status
-        ENUM tipo_entrega
-        ENUM forma_pagamento
+        VARCHAR status
+        VARCHAR tipo_entrega
+        VARCHAR forma_pagamento
         DECIMAL valor_total
         DECIMAL frete
     }
-
-    COMPRA {
+    itens_pedido {
+        BIGINT id PK
+        BIGINT pedido_id FK
+        BIGINT salgado_id FK
+        INT quantidade
+        DECIMAL preco_unitario
+        DECIMAL sub_total
+        VARCHAR tipo_preco
+    }
+    compras {
         BIGINT id PK
         DATE data_compra
         DECIMAL valor_total
         VARCHAR observacao
     }
-
-    ITEM_COMPRA {
+    itens_compra {
         BIGINT id PK
         BIGINT compra_id FK
         VARCHAR nome
@@ -641,137 +796,228 @@ erDiagram
         DECIMAL valor_unitario
         DECIMAL sub_total
     }
-
-    USUARIO {
+    usuarios {
         BIGINT id PK
         VARCHAR nome
-        VARCHAR login
+        VARCHAR username UK
         VARCHAR senha
-        ENUM perfil
         BOOLEAN ativo
     }
-
-    CLIENTE ||--o{ PEDIDO : "realiza"
-    USUARIO ||--o{ PEDIDO : "registra"
-    PEDIDO ||--|{ ITEM_PEDIDO : "contem"
-    SALGADO ||--|{ ITEM_PEDIDO : "compoe"
-    SALGADO ||--|| ESTOQUE : "possui"
-    COMPRA ||--|{ ITEM_COMPRA : "contem"
+    perfis {
+        BIGINT id PK
+        VARCHAR nome UK
+    }
+    usuarios_perfis {
+        BIGINT usuario_id PK, FK
+        BIGINT perfil_id PK, FK
+    }
 ```
+
+O banco permite agregados sem itens e um salgado sem linha de estoque; os serviços criam itens e estoque conforme as regras descritas. A aplicação exige ao menos um item nos DTOs de criação.
 
 ## Modelo Físico
 
-### V1 - Criação da Tabela Usuarios
+As migrações são reproduzidas literalmente, em ordem. V9/V10 acrescentam ativo, V11 acrescenta frete, V12 renomeia login para username, V13 remove perfil e V14 cria perfis/usuarios_perfis. V14 insere os dois perfis, mas **não migra associações de usuários anteriores**; bancos atualizados precisam ter essas associações conferidas.
+
+Não executar esses blocos manualmente em banco já migrado: o Flyway controla sua aplicação.
+
+### V1 — create_table_usuarios
+
+[Script no código revisado](https://github.com/matheus-vsm/SistemaSalgadosDaLucia/blob/d83900216befc41039b6525fe7bcd46f623bec1d/backend/src/main/resources/db/migration/V1__create_table_usuarios.sql)
+
 ```sql
 CREATE TABLE usuarios (
-    id BIGINT AUTO_INCREMENT PRIMARY KEY,
-    nome VARCHAR(100) NOT NULL,
-    login VARCHAR(50) NOT NULL UNIQUE,
-    senha VARCHAR(255) NOT NULL,
-    perfil VARCHAR(20) NOT NULL,
-    ativo BOOLEAN NOT NULL DEFAULT TRUE
+    id      BIGINT AUTO_INCREMENT PRIMARY KEY,
+    nome    VARCHAR(100)    NOT NULL,
+    login   VARCHAR(50)     NOT NULL UNIQUE,
+    senha   VARCHAR(255)    NOT NULL,
+    perfil  VARCHAR(20)     NOT NULL
 );
 ```
 
-### V2 - Criação da Tabela Clientes
+### V2 — create_table_clientes
+
+[Script no código revisado](https://github.com/matheus-vsm/SistemaSalgadosDaLucia/blob/d83900216befc41039b6525fe7bcd46f623bec1d/backend/src/main/resources/db/migration/V2__create_table_clientes.sql)
+
 ```sql
 CREATE TABLE clientes (
-    id BIGINT AUTO_INCREMENT PRIMARY KEY,
-    nome VARCHAR(100) NOT NULL,
-    telefone VARCHAR(20) NOT NULL,
-    ativo BOOLEAN NOT NULL DEFAULT TRUE,
-    logradouro VARCHAR(150),
-    numero VARCHAR(10),
-    complemento VARCHAR(100),
-    bairro VARCHAR(100),
-    cep VARCHAR(10),
-    cidade VARCHAR(100),
-    uf CHAR(2)
+    id              BIGINT AUTO_INCREMENT PRIMARY KEY,
+    nome            VARCHAR(100)    NOT NULL,
+    telefone        VARCHAR(20)     NOT NULL,
+    logradouro      VARCHAR(150),
+    numero          VARCHAR(10),
+    complemento     VARCHAR(100),
+    bairro          VARCHAR(100),
+    cep             VARCHAR(10),
+    cidade          VARCHAR(100),
+    uf              CHAR(2)
 );
 ```
 
-### V3 - Criação da Tabela Salgados
+### V3 — create_table_salgados
+
+[Script no código revisado](https://github.com/matheus-vsm/SistemaSalgadosDaLucia/blob/d83900216befc41039b6525fe7bcd46f623bec1d/backend/src/main/resources/db/migration/V3__create_table_salgados.sql)
+
 ```sql
 CREATE TABLE salgados (
-    id BIGINT AUTO_INCREMENT PRIMARY KEY,
-    nome VARCHAR(100) NOT NULL UNIQUE,
-    descricao VARCHAR(255),
-    preco_cento_congelado DECIMAL(10,2),
-    preco_cento_processado DECIMAL(10,2),
-    categoria VARCHAR(10) NOT NULL,
-    ativo TINYINT(1) NOT NULL DEFAULT 1
+    id                      BIGINT AUTO_INCREMENT PRIMARY KEY,
+    nome                    VARCHAR(100)    NOT NULL UNIQUE,
+    descricao               VARCHAR(255),
+    preco_cento_congelado   DECIMAL(10,2),
+    preco_cento_processado  DECIMAL(10,2),
+    categoria               VARCHAR(10)     NOT NULL,
+    ativo                   TINYINT(1)      NOT NULL DEFAULT 1
 );
 ```
 
-### V4 - Criação da Tabela Estoque
+### V4 — create_table_estoque
+
+[Script no código revisado](https://github.com/matheus-vsm/SistemaSalgadosDaLucia/blob/d83900216befc41039b6525fe7bcd46f623bec1d/backend/src/main/resources/db/migration/V4__create_table_estoque.sql)
+
 ```sql
 CREATE TABLE estoque (
-    id BIGINT AUTO_INCREMENT PRIMARY KEY,
-    salgado_id BIGINT NOT NULL UNIQUE,
-    quantidade INT NOT NULL DEFAULT 0,
+    id          BIGINT AUTO_INCREMENT PRIMARY KEY,
+    salgado_id  BIGINT NOT NULL UNIQUE,
+    quantidade  INT NOT NULL DEFAULT 0,
     CONSTRAINT fk_estoque_salgado FOREIGN KEY (salgado_id) REFERENCES salgados(id)
 );
 ```
 
-### V5 - Criação da Tabela Pedidos
+### V5 — create_table_pedidos
+
+[Script no código revisado](https://github.com/matheus-vsm/SistemaSalgadosDaLucia/blob/d83900216befc41039b6525fe7bcd46f623bec1d/backend/src/main/resources/db/migration/V5__create_table_pedidos.sql)
+
 ```sql
 CREATE TABLE pedidos (
-    id BIGINT AUTO_INCREMENT PRIMARY KEY,
-    cliente_id BIGINT NOT NULL,
-    usuario_id BIGINT NOT NULL,
-    data_pedido DATE NOT NULL,
-    data_entrega DATETIME NOT NULL,
-    logradouro VARCHAR(150),
-    numero VARCHAR(10),
-    complemento VARCHAR(100),
-    bairro VARCHAR(100),
-    cep VARCHAR(10),
-    cidade VARCHAR(100),
-    uf CHAR(2),
-    status VARCHAR(20) NOT NULL,
-    tipo_entrega VARCHAR(20) NOT NULL,
-    forma_pagamento VARCHAR(20) NOT NULL,
-    valor_total DECIMAL(10,2) NOT NULL,
-    frete DECIMAL(10,2),
+    id                  BIGINT AUTO_INCREMENT PRIMARY KEY,
+    cliente_id          BIGINT          NOT NULL,
+    usuario_id          BIGINT          NOT NULL,
+    data_pedido         DATE            NOT NULL,
+    data_entrega        DATETIME        NOT NULL,
+    logradouro          VARCHAR(150),
+    numero              VARCHAR(10),
+    complemento         VARCHAR(100),
+    bairro              VARCHAR(100),
+    cep                 VARCHAR(10),
+    cidade              VARCHAR(100),
+    uf                  CHAR(2),
+    status              VARCHAR(20)     NOT NULL,
+    tipo_entrega        VARCHAR(20)     NOT NULL,
+    forma_pagamento     VARCHAR(20)     NOT NULL,
+    valor_total         DECIMAL(10,2)   NOT NULL,
     CONSTRAINT fk_pedido_cliente FOREIGN KEY (cliente_id) REFERENCES clientes(id),
     CONSTRAINT fk_pedido_usuario FOREIGN KEY (usuario_id) REFERENCES usuarios(id)
 );
 ```
 
-### V6 - Criação da Tabela Itens Pedido
+### V6 — create_table_itens_pedido
+
+[Script no código revisado](https://github.com/matheus-vsm/SistemaSalgadosDaLucia/blob/d83900216befc41039b6525fe7bcd46f623bec1d/backend/src/main/resources/db/migration/V6__create_table_itens_pedido.sql)
+
 ```sql
 CREATE TABLE itens_pedido (
-    id BIGINT AUTO_INCREMENT PRIMARY KEY,
-    pedido_id BIGINT NOT NULL,
-    salgado_id BIGINT NOT NULL,
-    quantidade INT NOT NULL,
-    preco_unitario DECIMAL(10,2) NOT NULL,
-    sub_total DECIMAL(10,2) NOT NULL,
-    tipo_preco VARCHAR(20) NOT NULL,
+    id              BIGINT AUTO_INCREMENT PRIMARY KEY,
+    pedido_id       BIGINT          NOT NULL,
+    salgado_id      BIGINT          NOT NULL,
+    quantidade      INT             NOT NULL,
+    preco_unitario  DECIMAL(10,2)   NOT NULL,
+    sub_total       DECIMAL(10,2)   NOT NULL,
+    tipo_preco      VARCHAR(20)     NOT NULL,
     CONSTRAINT fk_item_pedido_pedido FOREIGN KEY (pedido_id) REFERENCES pedidos(id),
     CONSTRAINT fk_item_pedido_salgado FOREIGN KEY (salgado_id) REFERENCES salgados(id)
 );
 ```
 
-### V7 - Criação da Tabela Compras
+### V7 — create_table_compras
+
+[Script no código revisado](https://github.com/matheus-vsm/SistemaSalgadosDaLucia/blob/d83900216befc41039b6525fe7bcd46f623bec1d/backend/src/main/resources/db/migration/V7__create_table_compras.sql)
+
 ```sql
 CREATE TABLE compras (
-    id BIGINT AUTO_INCREMENT PRIMARY KEY,
-    data_compra DATE NOT NULL,
-    valor_total DECIMAL(10,2) NOT NULL,
-    observacao VARCHAR(255)
+    id          BIGINT AUTO_INCREMENT PRIMARY KEY,
+    data_compra DATE            NOT NULL,
+    valor_total DECIMAL(10,2)   NOT NULL,
+    observacao  VARCHAR(255)
 );
 ```
 
-### V8 - Criação da Tabela Itens Compra
+### V8 — create_table_itens_compra
+
+[Script no código revisado](https://github.com/matheus-vsm/SistemaSalgadosDaLucia/blob/d83900216befc41039b6525fe7bcd46f623bec1d/backend/src/main/resources/db/migration/V8__create_table_itens_compra.sql)
+
 ```sql
 CREATE TABLE itens_compra (
-    id BIGINT AUTO_INCREMENT PRIMARY KEY,
-    compra_id BIGINT NOT NULL,
-    nome VARCHAR(100) NOT NULL,
-    quantidade INT NOT NULL,
-    valor_unitario DECIMAL(10,2) NOT NULL,
-    sub_total DECIMAL(10,2) NOT NULL,
+    id              BIGINT AUTO_INCREMENT PRIMARY KEY,
+    compra_id       BIGINT          NOT NULL,
+    nome            VARCHAR(100)    NOT NULL,
+    quantidade      INT             NOT NULL,
+    valor_unitario  DECIMAL(10,2)   NOT NULL,
+    sub_total       DECIMAL(10,2)   NOT NULL,
     CONSTRAINT fk_item_compra_compra FOREIGN KEY (compra_id) REFERENCES compras(id)
 );
 ```
+
+### V9 — alter_table_clientes_add_colum_ativo
+
+[Script no código revisado](https://github.com/matheus-vsm/SistemaSalgadosDaLucia/blob/d83900216befc41039b6525fe7bcd46f623bec1d/backend/src/main/resources/db/migration/V9__alter_table_clientes_add_colum_ativo.sql)
+
+```sql
+ALTER TABLE clientes ADD COLUMN ativo BOOLEAN NOT NULL DEFAULT TRUE;
+```
+
+### V10 — alter_table_usuarios_add_colum_ativo
+
+[Script no código revisado](https://github.com/matheus-vsm/SistemaSalgadosDaLucia/blob/d83900216befc41039b6525fe7bcd46f623bec1d/backend/src/main/resources/db/migration/V10__alter_table_usuarios_add_colum_ativo.sql)
+
+```sql
+ALTER TABLE usuarios ADD COLUMN ativo BOOLEAN NOT NULL DEFAULT TRUE;
+```
+
+### V11 — alter_table_pedidos_add_colum_frete
+
+[Script no código revisado](https://github.com/matheus-vsm/SistemaSalgadosDaLucia/blob/d83900216befc41039b6525fe7bcd46f623bec1d/backend/src/main/resources/db/migration/V11__alter_table_pedidos_add_colum_frete.sql)
+
+```sql
+ALTER TABLE pedidos ADD COLUMN frete DECIMAL(10,2) NULL;
+```
+
+### V12 — alter_table_usuarios_rename_colum_login
+
+[Script no código revisado](https://github.com/matheus-vsm/SistemaSalgadosDaLucia/blob/d83900216befc41039b6525fe7bcd46f623bec1d/backend/src/main/resources/db/migration/V12__alter_table_usuarios_rename_colum_login.sql)
+
+```sql
+ALTER TABLE usuarios CHANGE login username VARCHAR(50);
+```
+
+### V13 — alter_table_usuarios_drop_column_perfil
+
+[Script no código revisado](https://github.com/matheus-vsm/SistemaSalgadosDaLucia/blob/d83900216befc41039b6525fe7bcd46f623bec1d/backend/src/main/resources/db/migration/V13__alter_table_usuarios_drop_column_perfil.sql)
+
+```sql
+ALTER TABLE usuarios DROP COLUMN perfil;
+```
+
+### V14 — create_table_perfis_and_usuariosperfis
+
+[Script no código revisado](https://github.com/matheus-vsm/SistemaSalgadosDaLucia/blob/d83900216befc41039b6525fe7bcd46f623bec1d/backend/src/main/resources/db/migration/V14__create_table_perfis_and_usuariosperfis.sql)
+
+```sql
+CREATE TABLE perfis(
+    id BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+    nome VARCHAR(50) NOT NULL UNIQUE
+);
+
+CREATE TABLE usuarios_perfis(
+    usuario_id BIGINT NOT NULL,
+    perfil_id BIGINT NOT NULL,
+
+    PRIMARY KEY(usuario_id, perfil_id),
+    CONSTRAINT USUARIOS_PERFIS_FK_USUARIO FOREIGN KEY(usuario_id) REFERENCES usuarios(id),
+    CONSTRAINT USUARIOS_PERFIS_FK_PERFIL FOREIGN KEY(perfil_id) REFERENCES perfis(id)
+);
+
+INSERT INTO perfis (nome) VALUES ('ADMIN'), ('FUNCIONARIO');
+```
+
+
+**Evidências:** [Pedido.java](https://github.com/matheus-vsm/SistemaSalgadosDaLucia/blob/d83900216befc41039b6525fe7bcd46f623bec1d/backend/src/main/java/br/com/salgadosdalucia/api/pedido/Pedido.java), [Usuario.java](https://github.com/matheus-vsm/SistemaSalgadosDaLucia/blob/d83900216befc41039b6525fe7bcd46f623bec1d/backend/src/main/java/br/com/salgadosdalucia/api/usuario/Usuario.java), [Perfil.java](https://github.com/matheus-vsm/SistemaSalgadosDaLucia/blob/d83900216befc41039b6525fe7bcd46f623bec1d/backend/src/main/java/br/com/salgadosdalucia/api/perfil/Perfil.java), [PedidoService.java](https://github.com/matheus-vsm/SistemaSalgadosDaLucia/blob/d83900216befc41039b6525fe7bcd46f623bec1d/backend/src/main/java/br/com/salgadosdalucia/api/pedido/PedidoService.java), [app.js](https://github.com/matheus-vsm/SistemaSalgadosDaLucia/blob/d83900216befc41039b6525fe7bcd46f623bec1d/frontend/app.js).

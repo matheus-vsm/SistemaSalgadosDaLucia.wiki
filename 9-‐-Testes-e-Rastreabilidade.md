@@ -57,7 +57,7 @@ A conclusão de que algo continua planejado resulta da comparação da intençã
 - Requisitos e casos de uso antigos mantidos. Fluxos originais ficam em blocos expansíveis de referência de intenção; fluxos atuais e limites aparecem antes deles.
 - Modelo físico copiado literalmente dos 14 scripts de migração, em ordem. Diagrama de classes reflete entidades; DER reflete o esquema SQL, explicitando diferenças de obrigatoriedade entre banco e aplicação.
 - Links internos e âncoras, caminhos de evidências, identificadores, cercas de código e tabelas conferidos por validação local. Os seis diagramas Mermaid foram renderizados em SVG/PNG com Mermaid CLI 12.2.0 (Mermaid 12.3.0) e Chrome headless e inspecionados visualmente, sem erros de sintaxe ou cortes observados. O renderizador do GitHub pode produzir pequenas diferenças de layout.
-- Jira e propostas Railway/Docker mantidos como referências, sem consulta de cards ou confirmação de infraestrutura.
+- Planejamento iniciado no Jira e trabalho já realizado migrado para o [GitHub Projects](https://github.com/users/matheus-vsm/projects/3), conforme informado pelo responsável pelo projeto. Jira preservado como histórico, sem alteração de cards nesta revisão. Propostas Railway/Docker mantidas como referências, sem confirmação de infraestrutura.
 
 ## Pendências que continuam preservadas
 

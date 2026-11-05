@@ -1,10 +1,23 @@
 > Revisão de 04/11/2026, baseada no código [d839002](https://github.com/matheus-vsm/SistemaSalgadosDaLucia/commit/d83900216befc41039b6525fe7bcd46f623bec1d). Status descrevem o código revisado; itens futuros continuam previstos.
 
-## Metodologia
+# Planejamento e acompanhamento das tarefas
+
+As tarefas começaram a ser planejadas no **Jira**. Posteriormente, todo o trabalho que já havia sido realizado foi migrado para o **GitHub Projects**, que passou a centralizar o acompanhamento do projeto. O quadro público facilita a consulta do histórico e da evolução do sistema, inclusive por recrutadores.
+
+## Acesso ao quadro atual
+
+[Acessar o quadro público no GitHub Projects](https://github.com/users/matheus-vsm/projects/3)
+
+## Histórico do planejamento no Jira
+
+A metodologia, as convenções e as imagens abaixo registram a organização inicial no Jira. São mantidas como histórico e não descrevem necessariamente os campos ou as colunas atuais do GitHub Projects.
+
+### Metodologia
 O projeto foi desenvolvido utilizando **Kanban** com conceitos do **Scrum**, sem sprints definidas. O desenvolvimento é organizado em Epics, Stories e Tasks, permitindo flexibilidade no ritmo de desenvolvimento sem perder a organização.
 
-## Acesso ao Quadro
-[Clique aqui para acessar o quadro no Jira](https://matheusvsm.atlassian.net/jira/software/projects/SCRUM/boards/1)
+### Quadro original
+
+[Quadro original no Jira — referência histórica](https://matheusvsm.atlassian.net/jira/software/projects/SCRUM/boards/1)
 
 ## Convenção dos Cards
 
@@ -37,4 +50,4 @@ O projeto foi desenvolvido utilizando **Kanban** com conceitos do **Scrum**, sem
 
 ## Limite desta revisão
 
-Quadro, metodologia, convenções e imagens acima são referências do planejamento original. Não houve consulta nem alteração dos cards do Jira; imagens não atestam o estado atual das entregas. Para implementação comprovada no código, consulte [requisitos e status](https://github.com/matheus-vsm/SistemaSalgadosDaLucia/wiki/2-%E2%80%90-Requisitos).
+A migração para o GitHub Projects foi informada pelo responsável pelo projeto. Esta atualização documental não altera os cards dos quadros. As imagens do Jira são históricas; para implementação comprovada no código, consulte [requisitos e status](https://github.com/matheus-vsm/SistemaSalgadosDaLucia/wiki/2-%E2%80%90-Requisitos).

@@ -25,7 +25,7 @@ Sistema de gestão para os proprietários e funcionários autorizados da salgada
 3. [Regras de negócio atuais e futuras](https://github.com/matheus-vsm/SistemaSalgadosDaLucia/wiki/3-%E2%80%90-Regras-de-Neg%C3%B3cio)
 4. [Casos de uso, classes, sequências e banco de dados](https://github.com/matheus-vsm/SistemaSalgadosDaLucia/wiki/4-%E2%80%90-Modelagens-do-Sistema-%28UML%29)
 5. [Tecnologias, arquitetura e propostas de deploy](https://github.com/matheus-vsm/SistemaSalgadosDaLucia/wiki/5-%E2%80%90-Tecnologias)
-6. [Quadro Jira](https://github.com/matheus-vsm/SistemaSalgadosDaLucia/wiki/6-%E2%80%90-Quadro-Jira)
+6. [Planejamento — GitHub Projects e histórico do Jira](https://github.com/matheus-vsm/SistemaSalgadosDaLucia/wiki/6-%E2%80%90-Quadro-Jira)
 7. [Como instalar e executar](https://github.com/matheus-vsm/SistemaSalgadosDaLucia/wiki/7-%E2%80%90-Como-Instalar-e-Executar)
 8. [API e segurança](https://github.com/matheus-vsm/SistemaSalgadosDaLucia/wiki/8-%E2%80%90-API-e-Seguran%C3%A7a)
 9. [Testes e rastreabilidade da revisão](https://github.com/matheus-vsm/SistemaSalgadosDaLucia/wiki/9-%E2%80%90-Testes-e-Rastreabilidade)

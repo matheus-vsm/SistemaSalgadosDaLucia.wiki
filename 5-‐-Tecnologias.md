@@ -23,7 +23,7 @@ HTML5, CSS3 e JavaScript puro. Fetch API para JSON e templates; localStorage par
 
 ## Ferramentas
 
-Maven Wrapper com Maven 3.9.12; Git/GitHub para versionamento; Jira como referência do planejamento. IntelliJ IDEA e Cursor são ferramentas citadas no histórico do projeto, não requisitos de execução. Spring Boot Test, JUnit Jupiter, Mockito e Spring Security Test estão nas dependências de teste; a suíte atual cobre serviços com mocks.
+Maven Wrapper com Maven 3.9.12; Git/GitHub para versionamento; [GitHub Projects](https://github.com/users/matheus-vsm/projects/3) para acompanhamento das tarefas. O planejamento começou no Jira e todo o trabalho já realizado foi migrado para o GitHub Projects; o Jira permanece como referência histórica. IntelliJ IDEA e Cursor são ferramentas citadas no histórico do projeto, não requisitos de execução. Spring Boot Test, JUnit Jupiter, Mockito e Spring Security Test estão nas dependências de teste; a suíte atual cobre serviços com mocks.
 
 ## Arquitetura
 

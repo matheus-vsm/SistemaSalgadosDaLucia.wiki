@@ -12,7 +12,7 @@
 
 - [5 — Tecnologias](https://github.com/matheus-vsm/SistemaSalgadosDaLucia/wiki/5-%E2%80%90-Tecnologias)
 
-- [6 — Jira](https://github.com/matheus-vsm/SistemaSalgadosDaLucia/wiki/6-%E2%80%90-Quadro-Jira)
+- [6 — Planejamento e GitHub Projects](https://github.com/matheus-vsm/SistemaSalgadosDaLucia/wiki/6-%E2%80%90-Quadro-Jira)
 
 - [7 — Instalação](https://github.com/matheus-vsm/SistemaSalgadosDaLucia/wiki/7-%E2%80%90-Como-Instalar-e-Executar)
 

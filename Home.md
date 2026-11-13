@@ -34,3 +34,11 @@ A documentação preserva RF/RNF/CSU existentes. Os modelos atuais são separado
 
 
 **Evidências:** [app.js](https://github.com/matheus-vsm/SistemaSalgadosDaLucia/blob/d83900216befc41039b6525fe7bcd46f623bec1d/frontend/app.js), [PedidoService.java](https://github.com/matheus-vsm/SistemaSalgadosDaLucia/blob/d83900216befc41039b6525fe7bcd46f623bec1d/backend/src/main/java/br/com/salgadosdalucia/api/pedido/PedidoService.java), [pom.xml](https://github.com/matheus-vsm/SistemaSalgadosDaLucia/blob/d83900216befc41039b6525fe7bcd46f623bec1d/backend/pom.xml).
+
+## Preparação para Docker e VPS
+
+Guias transferidos do repositorio para a wiki em 13/11/2026. Acompanhe a integracao nos PRs #107, #108, #109 e #110; VPS, dominio, certificados publicos e backup externo ainda exigem configuracao e validacao.
+
+- [10 — Docker e operação do MVP](https://github.com/matheus-vsm/SistemaSalgadosDaLucia/wiki/10-Docker-e-operacao-do-MVP)
+- [11 — Publicação e operação na VPS](https://github.com/matheus-vsm/SistemaSalgadosDaLucia/wiki/11-Publicacao-e-operacao-na-VPS)
+- [12 — Validação da preparação do MVP](https://github.com/matheus-vsm/SistemaSalgadosDaLucia/wiki/12-Validacao-da-preparacao-do-MVP)

@@ -20,6 +20,11 @@
 
 - [9 — Testes e rastreabilidade](https://github.com/matheus-vsm/SistemaSalgadosDaLucia/wiki/9-%E2%80%90-Testes-e-Rastreabilidade)
 
+- [10 — Docker e operação do MVP](https://github.com/matheus-vsm/SistemaSalgadosDaLucia/wiki/10-Docker-e-operacao-do-MVP)
+- [11 — Publicação e operação na VPS](https://github.com/matheus-vsm/SistemaSalgadosDaLucia/wiki/11-Publicacao-e-operacao-na-VPS)
+- [12 — Validação da preparação do MVP](https://github.com/matheus-vsm/SistemaSalgadosDaLucia/wiki/12-Validacao-da-preparacao-do-MVP)
+
+
 - [CSU001](https://github.com/matheus-vsm/SistemaSalgadosDaLucia/wiki/4-%E2%80%90-Modelagens-do-Sistema-%28UML%29#csu001---cadastrar-cliente)
 - [CSU002](https://github.com/matheus-vsm/SistemaSalgadosDaLucia/wiki/4-%E2%80%90-Modelagens-do-Sistema-%28UML%29#csu002---cadastrar-produto)
 - [CSU003](https://github.com/matheus-vsm/SistemaSalgadosDaLucia/wiki/4-%E2%80%90-Modelagens-do-Sistema-%28UML%29#csu003---registrar-compras)

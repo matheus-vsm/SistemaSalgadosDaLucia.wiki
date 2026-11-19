@@ -1,3 +1,5 @@
+> Revisão localizada de 19/11/2026: regra de endereço baseada no commit [a556a82](https://github.com/matheus-vsm/SistemaSalgadosDaLucia/commit/a556a8282863aeb9b17b0fd3375df03a69430d5a), em revisão no [PR #122](https://github.com/matheus-vsm/SistemaSalgadosDaLucia/pull/122). A exigência de endereço explícito para entrega foi confirmada pelo responsável nesta data; substitui o fallback histórico da #57. Não implica integração à main ou validação HTTP.
+
 > Revisão de 04/11/2026, baseada no código [d839002](https://github.com/matheus-vsm/SistemaSalgadosDaLucia/commit/d83900216befc41039b6525fe7bcd46f623bec1d). Status descrevem o código revisado; itens futuros continuam previstos.
 
 # API e Segurança
@@ -52,7 +54,7 @@ Menu e ações do front são compartilhados; a autorização efetiva fica no bac
 | SalgadoRequest | nome, descricao, categoria, precoCentoCongelado, precoCentoProcessado |
 | AlterarStatusDto (cliente/salgado) | status: boolean obrigatório |
 | AtualizarQuantidadeRequest | quantidade: inteiro obrigatório, variação com sinal |
-| CriacaoPedidoRequest (POST/PUT) | clienteId, itens, enderecoEntrega opcional, dataPedido opcional, dataEntrega, tipoEntrega, formaPagamento, usuarioResponsavelId, frete opcional |
+| CriacaoPedidoRequest (POST/PUT) | clienteId, itens, enderecoEntrega obrigatório para ENTREGA e nulo para RETIRADA, dataPedido opcional, dataEntrega, tipoEntrega, formaPagamento, usuarioResponsavelId, frete opcional |
 | ItemPedidoDto | salgadoId, quantidade, tipoPreco |
 | AlterarStatusPedidoDto | status: EM_ANDAMENTO, CONCLUIDO ou CANCELADO |
 | CriacaoCompraRequest (POST/PUT) | itens, dataCompra opcional, observacao opcional |
@@ -61,6 +63,8 @@ Menu e ações do front são compartilhados; a autorização efetiva fica no bac
 | AlterarSenhaUsuarioDto | senhaAtual, novaSenha, novaSenhaConfirmacao |
 
 Datas JSON seguem os tipos LocalDate/LocalDateTime: por exemplo, dataPedido `2026-11-04` e dataEntrega `2027-01-10T15:30:00` (deve ser futura no momento do uso). Valores monetários são números JSON; o backend calcula totais. Validações efetivas e divergências descritas em [regras de negócio](https://github.com/matheus-vsm/SistemaSalgadosDaLucia/wiki/3-%E2%80%90-Regras-de-Neg%C3%B3cio).
+
+Para POST e PUT de pedidos: `enderecoEntrega: null` (ou campo omitido) é aceito em RETIRADA; em ENTREGA retorna HTTP 400 com a mensagem “Endereço de entrega é obrigatório para pedidos com entrega.”. Um objeto vazio ou com campos obrigatórios em branco retorna HTTP 400 pela validação de EnderecoDto. O endereço do cliente não é usado automaticamente pela API.
 
 ## Contratos de saída
 

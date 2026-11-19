@@ -1,3 +1,5 @@
+> Revisão localizada de 19/11/2026: regra de endereço baseada no commit [a556a82](https://github.com/matheus-vsm/SistemaSalgadosDaLucia/commit/a556a8282863aeb9b17b0fd3375df03a69430d5a), em revisão no [PR #122](https://github.com/matheus-vsm/SistemaSalgadosDaLucia/pull/122). A exigência de endereço explícito para entrega foi confirmada pelo responsável nesta data; substitui o fallback histórico da #57. Não implica integração à main ou validação HTTP.
+
 > Revisão de 04/11/2026, baseada no código [d839002](https://github.com/matheus-vsm/SistemaSalgadosDaLucia/commit/d83900216befc41039b6525fe7bcd46f623bec1d). Status descrevem o código revisado; itens futuros continuam previstos.
 
 # Regras de Negócio
@@ -27,7 +29,8 @@
 - Preço unitário = preço por cento escolhido / 100, com duas casas e HALF_UP. Subtotal = preço unitário arredondado × quantidade. Total = soma dos subtotais + frete, quando não nulo.
 - Exemplo: cento a R$ 55,55 gera unidade de R$ 0,56; 150 unidades custam R$ 84,00 antes do frete. A prévia no front pode divergir, pois não aplica necessariamente o mesmo arredondamento intermediário.
 - frete é opcional, mas, se enviado, deve ser positivo. A interface usa null para retirada; o backend não zera frete automaticamente conforme o tipo de entrega.
-- Na criação, o serviço não copia enderecoEntrega enviado: para ENTREGA utiliza o endereço do cliente. RETIRADA resulta em endereço nulo. Na edição, o serviço considera o endereço recebido e usa o do cliente se ausente.
+- No cadastro e na edição, ENTREGA exige `enderecoEntrega` completo no request; ausência gera BusinessException (HTTP 400), sem usar automaticamente o endereço do cliente. RETIRADA mantém endereço nulo. Objeto de endereço enviado passa pelas validações de EnderecoDto, inclusive em retirada.
+- Na interface, os campos são preenchidos com o endereço do cliente e podem ser ajustados; são obrigatórios em ENTREGA (exceto complemento). O frontend envia o endereço completo ou null em RETIRADA. Esse preenchimento da tela não é um fallback da API.
 - Edição de dados só é permitida em EM_ANDAMENTO; substitui os itens e recalcula preços usando o catálogo atual. **Limitação:** atualizar não atribui request.frete(), mantendo o frete anterior no total. O formulário também envia a data atual e o usuário logado ao editar.
 - Alteração de status rejeita apenas repetir o mesmo valor. Entre EM_ANDAMENTO, CONCLUIDO e CANCELADO, as outras trocas, inclusive retorno para EM_ANDAMENTO, são aceitas hoje.
 - Não existe detecção automática de conflito de horários de entrega.

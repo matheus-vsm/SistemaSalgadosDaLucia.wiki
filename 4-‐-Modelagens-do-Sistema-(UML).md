@@ -1,3 +1,5 @@
+> Revisão localizada de 19/11/2026: regra de endereço baseada no commit [a556a82](https://github.com/matheus-vsm/SistemaSalgadosDaLucia/commit/a556a8282863aeb9b17b0fd3375df03a69430d5a), em revisão no [PR #122](https://github.com/matheus-vsm/SistemaSalgadosDaLucia/pull/122). A exigência de endereço explícito para entrega foi confirmada pelo responsável nesta data; substitui o fallback histórico da #57. Não implica integração à main ou validação HTTP.
+
 > Revisão de 04/11/2026, baseada no código [d839002](https://github.com/matheus-vsm/SistemaSalgadosDaLucia/commit/d83900216befc41039b6525fe7bcd46f623bec1d). Status descrevem o código revisado; itens futuros continuam previstos.
 
 # Diagrama de Casos de Uso
@@ -144,7 +146,7 @@ O fluxo atual acima e as regras de negócio prevalecem para uso da versão revis
 
 **Status: Parcial.**
 
-**Fluxo atual:** ADMIN ou FUNCIONARIO. Selecionar cliente e salgados ativos, quantidades, tipo de preço, data/hora futura, entrega/retirada, frete e pagamento. API valida entidades ativas, calcula e salva EM_ANDAMENTO. Usa endereço do cliente na criação, mesmo se outro for enviado. Falta validar disponibilidade, baixar estoque e cadastrar cliente dentro desse fluxo.
+**Fluxo atual:** ADMIN ou FUNCIONARIO. Selecionar cliente e salgados ativos, quantidades, tipo de preço, data/hora futura, entrega/retirada, frete e pagamento. API valida entidades ativas, calcula e salva EM_ANDAMENTO. No cadastro e na edição, ENTREGA usa o endereço informado e rejeita sua ausência; RETIRADA mantém endereço nulo. A tela preenche os campos com o endereço do cliente para conferência/ajuste e envia os dados completos à API. Falta validar disponibilidade, baixar estoque e cadastrar cliente dentro desse fluxo.
 
 <details>
 <summary>Especificação original preservada: referência de intenção, não descrição integral da versão atual</summary>

@@ -1,3 +1,5 @@
+> Revisão localizada de 19/11/2026: regra de endereço baseada no commit [a556a82](https://github.com/matheus-vsm/SistemaSalgadosDaLucia/commit/a556a8282863aeb9b17b0fd3375df03a69430d5a), em revisão no [PR #122](https://github.com/matheus-vsm/SistemaSalgadosDaLucia/pull/122). A exigência de endereço explícito para entrega foi confirmada pelo responsável nesta data; substitui o fallback histórico da #57. Não implica integração à main ou validação HTTP.
+
 # Validação da preparação do MVP
 
 Ambientes de teste isolados, sem publicação em VPS ou uso de dados de produção. Resultados não equivalem a auditoria
@@ -29,7 +31,7 @@ completa da aplicação. As branches e PRs seguem a ordem Nginx → containeriza
 - Validar upload/restauração do armazenamento externo e ativar os timers apenas após comprovar recuperação.
 - Validar a publicação GHCR por tag e habilitar deploy somente após os controles de prontidão da VPS.
 - Resolver/revisar os casos de negócio registrados em [Docker e operacao do MVP](https://github.com/matheus-vsm/SistemaSalgadosDaLucia/wiki/10-Docker-e-operacao-do-MVP), incluindo autenticação de inativos (#92)
-  e edição de pedido sem endereço. A infraestrutura não corrige esses comportamentos anteriores.
+  e a correção de edição sem endereço (#112, PR #122): RETIRADA aceita null; ENTREGA exige endereço explícito, sem fallback para o cliente. A correção da aplicação está em revisão; a integração HTTP desses cenários permanece pendente. A infraestrutura não corrige esses comportamentos anteriores.
 - Completar verificação operacional em navegador com os usuários reais antes de abrir o MVP.
 
 O Projects será atualizado pelo Work, a pedido do usuário, com o prompt entregue junto dos links dos PRs e issues.

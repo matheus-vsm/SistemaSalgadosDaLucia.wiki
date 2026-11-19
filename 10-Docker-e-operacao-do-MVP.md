@@ -1,3 +1,5 @@
+> Revisão localizada de 19/11/2026: regra de endereço baseada no commit [a556a82](https://github.com/matheus-vsm/SistemaSalgadosDaLucia/commit/a556a8282863aeb9b17b0fd3375df03a69430d5a), em revisão no [PR #122](https://github.com/matheus-vsm/SistemaSalgadosDaLucia/pull/122). A exigência de endereço explícito para entrega foi confirmada pelo responsável nesta data; substitui o fallback histórico da #57. Não implica integração à main ou validação HTTP.
+
 # Docker e operação do MVP
 
 > Os comandos partem da raiz do repositorio. Consulte as alteracoes dos PRs [#107](https://github.com/matheus-vsm/SistemaSalgadosDaLucia/pull/107), [#108](https://github.com/matheus-vsm/SistemaSalgadosDaLucia/pull/108), [#109](https://github.com/matheus-vsm/SistemaSalgadosDaLucia/pull/109) e [#110](https://github.com/matheus-vsm/SistemaSalgadosDaLucia/pull/110). Preparacao de infraestrutura nao significa implantacao concluida.
@@ -115,8 +117,7 @@ Uma resposta `{"status":"UP"}` indica saúde; `DOWN` normalmente retorna HTTP `5
 
 Esta entrega prepara a implantação, mas não substitui a revisão de regras e segurança da aplicação.
 O controle de autenticação de usuário inativo segue acompanhado em [#92](https://github.com/matheus-vsm/SistemaSalgadosDaLucia/issues/92).
-No teste integrado, editar um pedido sem `enderecoEntrega` retornou 500 por acesso a DTO nulo no mapeamento.
-O smoke cobre edição com endereço completo; o caso sem endereço precisa de correção específica antes de liberar esse fluxo.
+Historicamente, editar pedido sem `enderecoEntrega` retornava 500 por acesso a DTO nulo no mapper (#112). A correção no PR #122 aceita endereço nulo em RETIRADA e rejeita sua ausência em ENTREGA com HTTP 400, no cadastro e na edição. O smoke existente cobre edição com endereço completo; a integração HTTP dos cenários sem endereço ainda deve ser validada antes da liberação.
 
 ## CI/CD e versões
 

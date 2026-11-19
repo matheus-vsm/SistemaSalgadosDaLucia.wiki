@@ -62,3 +62,12 @@ A conclusão de que algo continua planejado resulta da comparação da intençã
 ## Pendências que continuam preservadas
 
 Relatórios de produto mais vendido, CMV e faturamento; exportação Excel/PDF; baixa automática e disponibilidade de estoque nos pedidos; logout/continuidade de sessão; persistência de imagens; alteração de perfis existentes e proteção do último ADMIN; fluxos originais de e-mail/duplicidade. Demais limitações observadas estão nas regras de negócio e em API e segurança, sem correção de código nesta entrega.
+
+
+## Revisão localizada de endereço de pedidos — 19/11/2026
+
+Referência da implementação: [a556a82](https://github.com/matheus-vsm/SistemaSalgadosDaLucia/commit/a556a8282863aeb9b17b0fd3375df03a69430d5a), em revisão no [PR #122](https://github.com/matheus-vsm/SistemaSalgadosDaLucia/pull/122). O responsável confirmou a retirada do fallback para o endereço do cliente.
+
+`PedidoServiceTest` foi ajustado localmente sobre esse commit, ainda sem commit/publicação dos testes nesta revisão. A expectativa de cadastro agora confere todos os campos do endereço informado. Os cenários cobrem rejeição de ENTREGA sem endereço (mesmo com endereço disponível no cliente ou no pedido anterior), RETIRADA com endereço nulo, descarte do endereço informado em retirada e mudanças entre ENTREGA e RETIRADA.
+
+Executado em 19/11/2026: `./backend/mvnw.cmd -f backend/pom.xml -Dtest=PedidoServiceTest test` — 50 testes aprovados, sem falhas ou erros. Esses testes unitários não validam a cascata Bean Validation, o rollback transacional nem respostas HTTP. Suíte completa, integração HTTP e conferência no navegador não executadas nesta revisão. Os registros históricos acima não são resultados de uma nova execução.

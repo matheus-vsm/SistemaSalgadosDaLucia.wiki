@@ -1,3 +1,5 @@
+> Atualização de autenticação em 19/11/2026, confirmada no commit [3aa8271](https://github.com/matheus-vsm/SistemaSalgadosDaLucia/commit/3aa8271bf0b26c527e593d2fbabd7dadb9c74429). Substitui os trechos históricos sobre inativos, finalidade dos JWTs, segredo/fuso e falhas de credencial no filtro. As alterações locais posteriores de frete, cálculos, validação de itens e busca por status não fazem parte desta atualização documental.
+
 > Revisão localizada de 19/11/2026: regra de endereço baseada no commit [a556a82](https://github.com/matheus-vsm/SistemaSalgadosDaLucia/commit/a556a8282863aeb9b17b0fd3375df03a69430d5a), em revisão no [PR #122](https://github.com/matheus-vsm/SistemaSalgadosDaLucia/pull/122). A exigência de endereço explícito para entrega foi confirmada pelo responsável nesta data; substitui o fallback histórico da #57. Não implica integração à main ou validação HTTP.
 
 > Revisão de 04/11/2026, baseada no código [d839002](https://github.com/matheus-vsm/SistemaSalgadosDaLucia/commit/d83900216befc41039b6525fe7bcd46f623bec1d). Status descrevem o código revisado; itens futuros continuam previstos.
@@ -10,7 +12,13 @@ Base local: `http://localhost:8080/api/salgados-da-lucia-kojima`. Rotas abaixo s
 
 POST /autenticacao/login recebe `{"username":"seu_usuario","senha":"sua_senha"}`; POST /autenticacao/atualizar-token recebe `{"refreshToken":"seu_refresh_token"}`. Ambos retornam TokenResponse com tokenAcesso e refreshToken (200).
 
-O acesso expira em 60 minutos e tem subject=username; refresh expira em 120 minutos e tem subject=ID do usuário. O código calcula expiração assumindo UTC-3. São assinados com HMAC256 e issuer configurado; a chave efetiva permanece literal no TokenService, apesar da propriedade jwt.secret injetada.
+O acesso expira em 60 minutos e tem subject=username; refresh expira em 120 minutos e tem subject=ID do usuário. A expiração usa Instant, sem depender do fuso local. Ambos são assinados com HMAC256, segredo e issuer configurados. O claim `tipo=acesso` ou `tipo=refresh` identifica a finalidade; cada verificador exige subject não vazio, expiração e o tipo correto. Tokens antigos sem tipo exigem novo login; o contrato TokenResponse permanece e não há migração de banco para essa mudança.
+
+Usuários inativos são bloqueados no login, na renovação e no uso de tokens já emitidos. `Usuario.isEnabled()` reflete ativo; renovação e filtro consultam o usuário atual. Login inativo retorna a mesma mensagem de credenciais inválidas. Refresh inválido (incluindo subject não numérico, fora de Long, zero ou negativo) retorna 400 antes de consultar o usuário; usuário removido retorna 404 e inativo retorna 401.
+
+O refresh é reutilizável até expirar, enquanto o usuário existir e estiver ativo. A renovação não invalida tokens anteriores. Não há identificador aleatório por emissão: tokens gerados no mesmo segundo podem ser idênticos. As três regras — bloqueio de inativos, finalidade explícita e refresh reutilizável com prazos de 60/120 minutos — foram aprovadas em 19/11/2026.
+
+O filtro aceita Bearer com variação de maiúsculas no esquema; rejeita esquema incorreto, credencial vazia, token com espaços, JWT inválido e usuário removido/inativo com 401 no JSON de erro da API. Limpa o contexto e interrompe a cadeia; erros posteriores da cadeia não são convertidos em falhas de autenticação. Credencial inválida explicitamente enviada também é rejeitada em rota pública. Ausência de credencial em rota protegida mantém 403; em rota pública permite chegar ao endpoint. O filtro só é carregado em aplicação web Servlet, preservando a inicialização não web do bootstrap.
 
 Enviar `Authorization: Bearer <tokenAcesso>`. As rotas /autenticacao/**, /swagger-ui.html, /swagger-ui/** e /v3/api-docs/** são públicas; demais rotas exigem autenticação. Sessão stateless e CSRF desabilitado. ADMIN herda FUNCIONARIO.
 
@@ -27,10 +35,9 @@ Menu e ações do front são compartilhados; a autorização efetiva fica no bac
 
 ### Limitações atuais
 
-- Login usa username sem distinguir maiúsculas/minúsculas. Usuário inativo não é bloqueado por isEnabled(), pois o método não consulta ativo; filtro Bearer e renovação também não verificam essa flag.
-- Tokens não são revogados ao trocar senha ou desativar usuário; não há logout/revogação, rotação com invalidação do refresh antigo nem proteção do último ADMIN.
-- Não há marcação explícita distinta de tipo de token; ambos usam o mesmo verificador, diferenciados pelo uso do subject nos fluxos.
-- Front salva ambos no localStorage, não renova automaticamente nem restaura painel ao recarregar. Em 401 limpa tokens e lança erro; não redireciona automaticamente. O tratamento depende do HTTP retornado, e falhas no filtro não têm o mesmo contrato garantido do handler MVC.
+- A consulta de username e a collation efetiva do banco não são comprovadas por mocks; a cobertura HTTP com repositório simulado não valida busca case-insensitive no MySQL.
+- Trocar senha não revoga tokens. Desativar usuário bloqueia seu uso pela consulta atual, sem revogar criptograficamente o JWT. Não há logout/revogação, rotação com invalidação do refresh antigo nem proteção do último ADMIN. Revogação após troca de senha, bloqueio por tentativas e alterações dos prazos ficaram fora da revisão de autenticação.
+- Front salva ambos no localStorage, não renova automaticamente nem restaura painel ao recarregar. Em 401 limpa tokens e lança erro; não redireciona automaticamente. O tratamento depende do HTTP retornado; falhas de credenciais no filtro usam o handler MVC e o JSON de erro da API.
 - DTO de pedido permite informar responsável por ID; a API valida ativo/existência, sem vincular obrigatoriamente ao principal. Payload JWT decodificado no front auxilia a interface, sem substituir a validação do backend.
 
 ## Rotas

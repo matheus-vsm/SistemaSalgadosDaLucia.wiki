@@ -1,40 +1,97 @@
-> Revisão localizada de 19/11/2026: regra de endereço baseada no commit [a556a82](https://github.com/matheus-vsm/SistemaSalgadosDaLucia/commit/a556a8282863aeb9b17b0fd3375df03a69430d5a), em revisão no [PR #122](https://github.com/matheus-vsm/SistemaSalgadosDaLucia/pull/122). A exigência de endereço explícito para entrega foi confirmada pelo responsável nesta data; substitui o fallback histórico da #57. Não implica integração à main ou validação HTTP.
-
 # Docker e operação do MVP
 
-> Os comandos partem da raiz do repositorio. Consulte as alteracoes dos PRs [#107](https://github.com/matheus-vsm/SistemaSalgadosDaLucia/pull/107), [#108](https://github.com/matheus-vsm/SistemaSalgadosDaLucia/pull/108), [#109](https://github.com/matheus-vsm/SistemaSalgadosDaLucia/pull/109) e [#110](https://github.com/matheus-vsm/SistemaSalgadosDaLucia/pull/110). Preparacao de infraestrutura nao significa implantacao concluida.
+> Revisão do roteiro local em 20/11/2026, baseada no commit [59072a3](https://github.com/matheus-vsm/SistemaSalgadosDaLucia/commit/59072a3d24a5eb6add2f03f957e1a8ee8f4e5b64).
+> Evidências: [Compose](https://github.com/matheus-vsm/SistemaSalgadosDaLucia/blob/59072a3d24a5eb6add2f03f957e1a8ee8f4e5b64/compose.yaml),
+> [variáveis de exemplo](https://github.com/matheus-vsm/SistemaSalgadosDaLucia/blob/59072a3d24a5eb6add2f03f957e1a8ee8f4e5b64/.env.example) e
+> [bootstrap do administrador](https://github.com/matheus-vsm/SistemaSalgadosDaLucia/blob/59072a3d24a5eb6add2f03f957e1a8ee8f4e5b64/backend/src/main/java/br/com/salgadosdalucia/api/config/BootstrapAdmin.java).
+> A revisão histórica de endereço do PR #122 permanece registrada nas pendências abaixo; esta atualização trata da execução local.
 
-## Desenvolvimento com containers
+## Primeiro uso: do clone ao login
 
-Inicie o Docker Desktop em modo Linux. Copie `.env.example` para `.env` e preencha as senhas e o segredo JWT
-com valores próprios. Os exemplos não fornecem credenciais padrão. Encerre o Nginx local se ele ocupar a porta 5500.
-Variáveis já definidas no terminal têm prioridade sobre `.env`; confira especialmente se `DB_USER_MYSQL` não
-está herdando `root` do desenvolvimento. O MySQL do Compose exige um usuário de aplicação diferente de root.
+Docker é a opção recomendada para quem quer experimentar o projeto. Ele executa MySQL, API Java e frontend com Nginx;
+você precisa instalar apenas Git e Docker com Compose, além de ter um navegador. Java, Maven, MySQL e Nginx locais
+não são necessários. Não é preciso configurar VPS, domínio, HTTPS ou GitHub Actions.
+
+### 1. Prepare o Docker e obtenha o projeto
+
+No Windows/macOS, instale e abra o [Docker Desktop](https://www.docker.com/products/docker-desktop/).
+No Linux, use Docker Engine com o plugin Docker Compose. Use containers Linux e confirme:
+
+```sh
+docker info
+docker compose version
+```
+
+Se `docker info` falhar, resolva o acesso ao Docker antes dos próximos passos. O primeiro build precisa de internet
+para baixar imagens e dependências. Use PowerShell no Windows e Bash no Linux/macOS.
+
+```sh
+git clone https://github.com/matheus-vsm/SistemaSalgadosDaLucia.git
+cd SistemaSalgadosDaLucia
+```
+
+Todos os comandos seguintes partem dessa pasta, que contém `compose.yaml`.
+
+### 2. Copie e preencha .env
+
+Somente se ainda não houver `.env`, copie o exemplo:
+
+**PowerShell:**
 
 ```powershell
 Copy-Item .env.example .env
-# Edite .env antes dos próximos comandos.
-docker compose config --quiet
-docker compose up -d --build
-docker compose ps
-docker compose logs --tail 100 backend
 ```
 
-Abra http://127.0.0.1:5500. As chamadas usam `BACKEND_URL=http://backend:8080` dentro da rede Docker.
-O banco usa `DB_HOST=db`, sem publicar a porta 3306. O fluxo Windows/Nginx do README continua disponível.
-Os containers usam o perfil `prod`: Flyway cria o esquema, a URL JDBC não cria o banco automaticamente,
-SQL detalhado/Swagger/H2 ficam desabilitados. O serviço MySQL cria o banco e o usuário no primeiro uso do volume.
-Fora de containers, `DB_HOST` e `DB_PORT` têm padrões `localhost` e `3306`.
+**Bash:**
+
+```bash
+cp .env.example .env
+```
+
+Abra `.env` em um editor e preencha `DB_PASSWORD`, `DB_ROOT_PASSWORD` e `JWT_HMC256` com valores próprios.
+As duas primeiras são senhas do banco; a terceira é um segredo longo e aleatório para os tokens.
+Para simplificar o teste local, use valores sem espaços, `$` ou `#`. Não versione nem compartilhe esse arquivo.
+
+| Variável | Configuração para testar localmente |
+| --- | --- |
+| `DB_NAME` | Mantenha `salgados_lucia` |
+| `DB_USER` | Mantenha `salgados_app`; não use `root` |
+| `DB_PASSWORD` | Preencha a senha do usuário da aplicação |
+| `DB_ROOT_PASSWORD` | Preencha outra senha para o administrador do MySQL |
+| `JWT_HMC256` | Preencha um segredo longo e aleatório |
+| `JWT_ISSUER` | Mantenha `salgados-da-lucia-kojima` |
+| `BACKEND_URL` | Mantenha `http://backend:8080`, endereço interno da API |
+| `FRONTEND_PORT` | Mantenha `5500`, porta para abrir no navegador |
+
+O Compose carrega `.env` automaticamente. Não execute o carregador de variáveis do fluxo manual do README.
+Variáveis já exportadas no terminal têm prioridade sobre `.env`; remova do ambiente as de mesmo nome antes de continuar.
+O Compose repassa `DB_ROOT_PASSWORD` como `MYSQL_ROOT_PASSWORD` ao MySQL e configura `DB_HOST=db` para a API.
+
+### 3. Construa e inicie os containers
+
+```sh
+docker compose config --quiet
+docker compose up -d --build --wait
+docker compose ps
+```
+
+A validação com `--quiet` não imprime nada no sucesso. Se falhar, corrija a variável indicada antes de subir.
+O primeiro build pode demorar vários minutos. Aguarde o término com sucesso; `--wait` espera os healthchecks.
+A listagem deve mostrar `db`, `backend` e `frontend` com estado `healthy`.
+O MySQL cria o banco e o usuário no primeiro uso; o Flyway prepara as tabelas automaticamente.
 
 ## Primeiro administrador
 
-Após `docker compose up -d --build`, informe credenciais próprias nas variáveis abaixo no seu terminal, sem colocá-las
-no histórico de comandos nem no `.env` permanente. No PowerShell, solicite a senha sem eco:
+Não existe usuário ou senha padrão. Crie seu administrador **uma única vez**, depois que a subida terminar.
+Escolha nome, username e senha nos prompts; não são as credenciais do banco configuradas no `.env`.
+Execute o bloco correspondente ao seu terminal, ainda na raiz do projeto.
+
+**Windows — PowerShell:**
 
 ```powershell
 $env:BOOTSTRAP_ADMIN_NAME = Read-Host 'Nome do administrador'
-$env:BOOTSTRAP_ADMIN_USERNAME = Read-Host 'Username do administrador'
-$adminPassword = Read-Host 'Senha do administrador' -AsSecureString
+$env:BOOTSTRAP_ADMIN_USERNAME = Read-Host 'Username para login'
+$adminPassword = Read-Host 'Senha para login' -AsSecureString
 $env:BOOTSTRAP_ADMIN_PASSWORD = [System.Net.NetworkCredential]::new('', $adminPassword).Password
 try {
     docker compose run --rm --no-deps -e "SPRING_PROFILES_ACTIVE=prod,bootstrap-admin" -e BOOTSTRAP_ADMIN_NAME -e BOOTSTRAP_ADMIN_USERNAME -e BOOTSTRAP_ADMIN_PASSWORD backend
@@ -44,25 +101,81 @@ try {
 }
 ```
 
-O processo executa sem abrir porta HTTP, cria um usuário ativo com BCrypt e perfil ADMIN e encerra.
-Uma segunda execução com o mesmo username falha, sem trocar senha ou sobrescrever o registro. Nenhum administrador
-é criado na subida normal. O limite da senha no BCrypt é 72 bytes UTF-8; preencha nome e username conforme o cadastro.
-Para Linux, o procedimento está na seção de implantação, quando a infraestrutura estiver configurada.
+**Linux/macOS — Bash** (se estiver usando outro shell, abra `bash` antes):
 
-```powershell
-docker compose stop
-docker compose start
-docker compose down
+```bash
+(
+    read -r -p 'Nome do administrador: ' BOOTSTRAP_ADMIN_NAME
+    read -r -p 'Username para login: ' BOOTSTRAP_ADMIN_USERNAME
+    read -r -s -p 'Senha para login: ' BOOTSTRAP_ADMIN_PASSWORD
+    printf '\n'
+    export BOOTSTRAP_ADMIN_NAME BOOTSTRAP_ADMIN_USERNAME BOOTSTRAP_ADMIN_PASSWORD
+    docker compose run --rm --no-deps -e SPRING_PROFILES_ACTIVE=prod,bootstrap-admin -e BOOTSTRAP_ADMIN_NAME -e BOOTSTRAP_ADMIN_USERNAME -e BOOTSTRAP_ADMIN_PASSWORD backend
+)
 ```
 
-`down` preserva o volume do banco. Não use `down -v` para atualizar: ele remove os dados.
-As variáveis de inicialização do MySQL só criam banco e usuário no primeiro uso do volume; mudar `.env` não troca
-automaticamente a senha de um banco existente. Recriar imagens não substitui migrações Flyway.
+A senha não aparece enquanto é digitada. No PowerShell, as variáveis temporárias são removidas ao final;
+no Bash, ficam restritas ao subshell entre parênteses e desaparecem quando ele termina.
+Aguarde a mensagem **Administrador criado**. O comando cria o usuário com perfil `ADMIN` e encerra;
+não é outro servidor para deixar aberto. Uma nova execução com o mesmo username falha e não redefine a senha.
+Use nome de até 100 caracteres, username de até 50 e senha não vazia de até 72 bytes UTF-8.
 
-Os healthchecks verificam banco, readiness da API e frontend. A subida aguarda a saúde de cada dependência.
-A saúde da API é acessível apenas na rede interna, em `/api/salgados-da-lucia-kojima/actuator/health/readiness`;
-o Nginx bloqueia o prefixo Actuator. Os detalhes de saúde não são expostos. Tokens expiram por instante UTC,
-independentemente do fuso do servidor; `TZ=America/Sao_Paulo` mantém os horários locais de negócio nos containers.
+### Entre no sistema
+
+Abra [http://127.0.0.1:5500](http://127.0.0.1:5500) e use o username e a senha escolhidos no bootstrap.
+Não use a senha do MySQL no login. O banco começa sem dados de negócio: cadastre clientes e salgados para testar.
+Não repita a criação do administrador ao reiniciar os containers.
+
+## Uso diário e preservação dos dados
+
+Execute na raiz do mesmo clone, mantendo o mesmo `.env`:
+
+| Objetivo | Comando |
+| --- | --- |
+| Ver o estado | `docker compose ps` |
+| Parar | `docker compose stop` |
+| Iniciar novamente | `docker compose start --wait` |
+| Recriar após atualizar o código | `docker compose up -d --build --wait` |
+| Remover containers e redes, preservando o banco | `docker compose down` |
+| Subir novamente depois de `down` | `docker compose up -d --build --wait` |
+
+O volume `mysql-data` mantém os cadastros e o administrador. **Não use `down -v` para parar ou atualizar:**
+a opção `-v` remove o volume e apaga os dados. Reconstruir imagens não substitui migrações Flyway.
+As senhas de inicialização do MySQL só são aplicadas quando o volume está vazio; editar `.env` não altera a senha
+já gravada em um banco existente. Preserve os valores originais para continuar usando esse banco.
+
+## Solução de problemas
+
+| Sintoma | O que fazer |
+| --- | --- |
+| Docker indisponível ou erro de conexão com o daemon | Abra o Docker Desktop, aguarde iniciar e confirme containers Linux. No Linux, confira o serviço Docker e a permissão do usuário. Teste `docker info`. |
+| Comando `docker compose` inexistente | Instale/atualize Docker com o plugin Compose; o guia usa `docker compose`, sem hífen. |
+| Erro `Defina ...` | Confira se `.env` está na pasta de `compose.yaml`, se as três linhas foram preenchidas e se o arquivo não foi salvo como `.env.txt`. Rode novamente `docker compose config --quiet`. |
+| Porta 5500 ocupada | Pare o servidor que já usa a porta ou altere `FRONTEND_PORT=5501` em `.env`, execute novamente a subida e abra `http://127.0.0.1:5501`. |
+| Subida falha ou serviço não fica `healthy` | Execute `docker compose ps -a` e os logs abaixo. Corrija o erro antes de repetir a subida; confira também internet disponível para o build. |
+| MySQL rejeita as credenciais depois de editar `.env` | Restaure as credenciais usadas na criação do volume e remova variáveis antigas exportadas no terminal. Editar `.env` não redefine senhas existentes. Não apague o volume como tentativa de correção. |
+| Bootstrap informa username já cadastrado | O usuário já existe; entre com a senha escolhida anteriormente. Repetir o bootstrap não troca a senha. |
+| Login falha | Confirme a mensagem `Administrador criado` no bootstrap e use seu username e senha de login, não as credenciais do banco. |
+| Swagger ou Actuator não abre no navegador | Isso é esperado no Compose padrão; veja a seção técnica abaixo. |
+
+```sh
+docker compose logs --tail 100 db
+docker compose logs --tail 100 backend
+docker compose logs --tail 100 frontend
+```
+
+## Detalhes técnicos e operação avançada
+
+O frontend publica somente `127.0.0.1:5500` por padrão. API e MySQL ficam na rede Docker, sem publicar `8080` ou `3306`.
+O navegador acessa `/api/` pela mesma origem do frontend; o Nginx encaminha para `http://backend:8080`.
+Não troque esse endereço interno por `localhost`, que dentro do container apontaria para o próprio Nginx.
+
+Os containers usam o perfil `prod`, com Flyway habilitado e SQL detalhado, Swagger e H2 desabilitados.
+Os healthchecks verificam MySQL, readiness da API e frontend. O Nginx bloqueia o Actuator.
+Tokens expiram por instante UTC; `TZ=America/Sao_Paulo` configura o horário local da API.
+As versões e digests das imagens estão nos Dockerfiles e no Compose; atualizações exigem novo build e validação.
+Para desenvolver sem containers, veja a [alternativa manual no README](https://github.com/matheus-vsm/SistemaSalgadosDaLucia#1-configure-o-backend).
+Para hospedagem, consulte [publicação e operação na VPS](https://github.com/matheus-vsm/SistemaSalgadosDaLucia/wiki/11-Publicacao-e-operacao-na-VPS).
 
 ## Acesso ao Swagger e ao Actuator
 

@@ -18,6 +18,14 @@ Sistema de gestão para os proprietários e funcionários autorizados da salgada
 | Login e sessão | Login e tokens implementados; logout, renovação automática e restauração do painel ainda pendentes |
 | Início e relatórios | Página inicial básica; indicadores, produto mais vendido, CMV, faturamento e exportações Excel/PDF planejados |
 
+## Quer testar o sistema?
+
+Siga o [passo a passo com Docker, do clone ao primeiro login](https://github.com/matheus-vsm/SistemaSalgadosDaLucia/wiki/10-Docker-e-operacao-do-MVP#primeiro-uso-do-clone-ao-login).
+É a opção recomendada: Docker prepara frontend, API e MySQL. O guia inclui configuração e criação do administrador
+para Windows/PowerShell e Linux/macOS/Bash. Não exige Java ou MySQL instalados na máquina.
+
+Esse teste é local. Publicar em uma VPS, com domínio, HTTPS e backup, é um procedimento separado.
+
 ## Navegação
 
 1. [Entendimento do problema](https://github.com/matheus-vsm/SistemaSalgadosDaLucia/wiki/1-%E2%80%90-Entendimento-do-Problema)
@@ -35,9 +43,10 @@ A documentação preserva RF/RNF/CSU existentes. Os modelos atuais são separado
 
 **Evidências:** [app.js](https://github.com/matheus-vsm/SistemaSalgadosDaLucia/blob/d83900216befc41039b6525fe7bcd46f623bec1d/frontend/app.js), [PedidoService.java](https://github.com/matheus-vsm/SistemaSalgadosDaLucia/blob/d83900216befc41039b6525fe7bcd46f623bec1d/backend/src/main/java/br/com/salgadosdalucia/api/pedido/PedidoService.java), [pom.xml](https://github.com/matheus-vsm/SistemaSalgadosDaLucia/blob/d83900216befc41039b6525fe7bcd46f623bec1d/backend/pom.xml).
 
-## Preparação para Docker e VPS
+## Guias de Docker e publicação em VPS
 
-Guias transferidos do repositorio para a wiki em 13/11/2026. Acompanhe a integracao nos PRs #107, #108, #109 e #110; VPS, dominio, certificados publicos e backup externo ainda exigem configuracao e validacao.
+O teste local com Docker já está implementado. A publicação em VPS exige configuração e validação próprias de servidor, domínio, HTTPS e backup externo.
+Orientação de execução revisada em 20/11/2026 com referência no commit [59072a3](https://github.com/matheus-vsm/SistemaSalgadosDaLucia/commit/59072a3d24a5eb6add2f03f957e1a8ee8f4e5b64).
 
 - [10 — Docker e operação do MVP](https://github.com/matheus-vsm/SistemaSalgadosDaLucia/wiki/10-Docker-e-operacao-do-MVP)
 - [11 — Publicação e operação na VPS](https://github.com/matheus-vsm/SistemaSalgadosDaLucia/wiki/11-Publicacao-e-operacao-na-VPS)

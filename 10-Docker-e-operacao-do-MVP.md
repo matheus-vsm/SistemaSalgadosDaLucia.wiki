@@ -83,6 +83,7 @@ O MySQL cria o banco e o usuário no primeiro uso; o Flyway prepara as tabelas a
 ## Primeiro administrador
 
 Não existe usuário ou senha padrão. Crie seu administrador **uma única vez**, depois que a subida terminar.
+O bootstrap abaixo é a opção recomendada. Se preferir SQL, siga a [alternativa com INSERT](#alternativa-criar-o-primeiro-usuário-com-insert) em vez de executar o bootstrap.
 Escolha nome, username e senha nos prompts; não são as credenciais do banco configuradas no `.env`.
 Execute o bloco correspondente ao seu terminal, ainda na raiz do projeto.
 
@@ -120,9 +121,67 @@ Aguarde a mensagem **Administrador criado**. O comando cria o usuário com perfi
 não é outro servidor para deixar aberto. Uma nova execução com o mesmo username falha e não redefine a senha.
 Use nome de até 100 caracteres, username de até 50 e senha não vazia de até 72 bytes UTF-8.
 
+### Alternativa: criar o primeiro usuário com INSERT
+
+Se preferir executar SQL, use esta opção **no lugar do bootstrap**, após a subida dos containers.
+O usuário precisa estar ativo, ter senha em **BCrypt** e estar associado ao perfil `ADMIN`.
+Não grave a senha em texto puro nem use `MD5`, `SHA` ou `PASSWORD()` do MySQL.
+
+1. Gere o hash localmente com um container auxiliar (o comando funciona em PowerShell e Bash):
+
+```sh
+docker run --rm -it httpd:2.4-alpine htpasswd -nBC 10 admin_sql
+```
+
+Digite e confirme a senha de login (até 72 bytes UTF-8). A imagem é baixada no primeiro uso; o container termina depois de gerar o hash.
+Da saída `admin_sql:$2y$10$...`, copie **somente o hash completo depois de `admin_sql:`**, incluindo os `$`.
+
+2. Abra o MySQL do projeto, ainda na raiz do repositório:
+
+```sh
+docker compose exec db sh -c 'exec mysql -u"$MYSQL_USER" -p "$MYSQL_DATABASE"'
+```
+
+Quando pedir a senha, informe `DB_PASSWORD` do `.env`. Não é a senha de login que você acabou de escolher.
+O comando usa o cliente dentro do container; não precisa instalar MySQL nem publicar a porta 3306.
+
+3. No prompt `mysql>`, substitua `<HASH_BCRYPT_DA_SUA_SENHA>` pelo hash gerado e execute:
+
+```sql
+START TRANSACTION;
+
+INSERT INTO usuarios (nome, username, senha, ativo)
+VALUES ('Administrador', 'admin_sql', '<HASH_BCRYPT_DA_SUA_SENHA>', TRUE);
+
+SET @novo_usuario_id = LAST_INSERT_ID();
+
+INSERT INTO usuarios_perfis (usuario_id, perfil_id)
+SELECT @novo_usuario_id, id FROM perfis WHERE nome = 'ADMIN';
+
+SELECT u.id, u.username, u.ativo, p.nome AS perfil
+FROM usuarios u
+JOIN usuarios_perfis up ON up.usuario_id = u.id
+JOIN perfis p ON p.id = up.perfil_id
+WHERE u.id = @novo_usuario_id;
+```
+
+Você pode trocar `Administrador` e `admin_sql` pelo nome e username desejados, respeitando os limites de 100 e 50 caracteres.
+O perfil `ADMIN` já é criado pelas migrações. Se as duas inserções terminarem sem erro e a consulta mostrar o username escolhido,
+`ativo = 1` e `perfil = ADMIN`, confirme:
+
+```sql
+COMMIT;
+```
+
+Se houver qualquer erro ou a conferência não corresponder, execute `ROLLBACK;` em vez de `COMMIT;` e corrija os valores.
+Não repita a inserção de um username já cadastrado. Saia com `exit;` e faça login com o username escolhido e a senha original,
+**não com o hash**.
+
+O container auxiliar usa a [imagem oficial httpd](https://hub.docker.com/_/httpd) e o [htpasswd](https://httpd.apache.org/docs/2.4/programs/htpasswd.html): `-B` seleciona BCrypt, `-C 10` define o custo e `-n` imprime o resultado sem criar arquivo. Ele não altera os serviços do Compose.
+
 ### Entre no sistema
 
-Abra [http://127.0.0.1:5500](http://127.0.0.1:5500) e use o username e a senha escolhidos no bootstrap.
+Abra [http://127.0.0.1:5500](http://127.0.0.1:5500) e use o username e a senha escolhidos no bootstrap ou na alternativa por INSERT.
 Não use a senha do MySQL no login. O banco começa sem dados de negócio: cadastre clientes e salgados para testar.
 Não repita a criação do administrador ao reiniciar os containers.
 
@@ -155,7 +214,7 @@ já gravada em um banco existente. Preserve os valores originais para continuar 
 | Subida falha ou serviço não fica `healthy` | Execute `docker compose ps -a` e os logs abaixo. Corrija o erro antes de repetir a subida; confira também internet disponível para o build. |
 | MySQL rejeita as credenciais depois de editar `.env` | Restaure as credenciais usadas na criação do volume e remova variáveis antigas exportadas no terminal. Editar `.env` não redefine senhas existentes. Não apague o volume como tentativa de correção. |
 | Bootstrap informa username já cadastrado | O usuário já existe; entre com a senha escolhida anteriormente. Repetir o bootstrap não troca a senha. |
-| Login falha | Confirme a mensagem `Administrador criado` no bootstrap e use seu username e senha de login, não as credenciais do banco. |
+| Login falha | Confirme a mensagem `Administrador criado` no bootstrap ou o `COMMIT` e o perfil `ADMIN` na alternativa SQL. Use seu username e senha de login, não o hash ou as credenciais do banco. |
 | Swagger ou Actuator não abre no navegador | Isso é esperado no Compose padrão; veja a seção técnica abaixo. |
 
 ```sh

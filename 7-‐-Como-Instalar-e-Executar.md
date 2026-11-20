@@ -50,7 +50,7 @@ O Flyway aplica V1–V14 na inicialização. Não copiar SQL da wiki para substi
 
 ## 3. Provisionar o primeiro administrador
 
-Para Docker, use o [bootstrap do administrador](https://github.com/matheus-vsm/SistemaSalgadosDaLucia/wiki/10-Docker-e-operacao-do-MVP#primeiro-administrador), sem executar SQL manual. No fluxo manual abaixo, não existe usuário/senha padrão ou endpoint público de cadastro. Após as migrações, provisionar um usuário ativo com senha codificada em BCrypt e associação ao perfil ADMIN. O cadastro normal exige ADMIN autenticado.
+Para Docker, escolha bootstrap ou INSERT no [guia do primeiro administrador](https://github.com/matheus-vsm/SistemaSalgadosDaLucia/wiki/10-Docker-e-operacao-do-MVP#primeiro-administrador). No fluxo manual abaixo, não existe usuário/senha padrão ou endpoint público de cadastro. Após as migrações, provisionar um usuário ativo com senha codificada em BCrypt e associação ao perfil ADMIN. O cadastro normal exige ADMIN autenticado.
 
 Gere o hash localmente usando BCryptPasswordEncoder da aplicação (por exemplo, Evaluate Expression no depurador: `new org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder().encode("SUA_SENHA_LOCAL")`). Não inserir senha em texto puro nem usar serviços externos para gerar hash de senha real.
 
